@@ -1,0 +1,272 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>BO7Wrapped · Your Black Ops 7 year in review</title>
+<meta name="description" content="Turn your Activision data file into a Wrapped-style story of your Black Ops 7 year. Runs in your browser. Nothing is uploaded.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;900&family=Archivo:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;color-scheme:dark;--tx:#fff;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}html{scroll-snap-type:y mandatory;scroll-padding-top:env(safe-area-inset-top,0px);background:#070709}
+body{background:#070709;font-family:Archivo,Arial,sans-serif;color:var(--tx);overflow-x:hidden}
+section{min-height:100svh;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;padding:84px clamp(22px,6vw,90px) 56px;position:relative;overflow:hidden;background:var(--bg,#0c0c12)}
+.in{position:relative;z-index:1;width:100%}
+.bl{position:absolute;z-index:0;filter:blur(70px);opacity:.5;background:var(--a2);width:62vmin;height:62vmin;animation:mo 13s ease-in-out infinite alternate;pointer-events:none}
+.b1{right:-18vmin;top:-12vmin}.b2{left:-22vmin;bottom:-22vmin;animation-duration:17s;opacity:.5}
+@keyframes mo{0%{border-radius:60% 40% 30% 70%/60% 30% 70% 40%;transform:translate(0,0) rotate(0)}100%{border-radius:30% 60% 70% 40%/50% 60% 30% 60%;transform:translate(-7vmin,6vmin) rotate(50deg) scale(1.12)}}
+#pg{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 10px);display:flex;gap:3px;z-index:20}#pg i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.28)}#pg i.d{background:#fff}
+.k{font:800 13px Archivo,Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--ac);margin-bottom:16px;filter:brightness(1.15)}
+h1,h2{font-family:Unbounded,Impact,sans-serif;font-weight:900;line-height:1;letter-spacing:-.03em}
+h2{font-size:clamp(26px,5.4vw,56px);max-width:17ch;margin-bottom:24px}
+.big{font:900 clamp(76px,19vw,220px)/.88 Unbounded,Impact,sans-serif;letter-spacing:-.06em;margin:4px 0 14px;color:var(--ac);filter:brightness(1.2)}
+.sub{font-size:clamp(16px,2.2vw,22px);font-weight:500;max-width:34ch;opacity:.85;line-height:1.35}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:22px;max-width:920px}
+.card{min-width:0;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px);border-radius:22px;padding:16px 18px}
+.card b{display:block;font:900 clamp(20px,3.2vw,32px) Unbounded,sans-serif;letter-spacing:-.04em;white-space:nowrap}.card span{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;opacity:.75}
+.bars{display:grid;gap:10px;max-width:820px;width:100%}.b{display:grid;grid-template-columns:minmax(100px,190px) 1fr 64px;gap:12px;align-items:center;font-weight:800;font-size:15px}
+.b small{display:block;font-size:11px;opacity:.65;font-weight:500}
+.t{height:28px;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden}.f{height:100%;width:0;border-radius:99px;background:var(--ac);transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.on .f{width:var(--w)}.b em{font-style:normal;text-align:right;font-family:Unbounded,Impact,sans-serif;font-weight:900}
+.col{display:flex;align-items:flex-end;gap:5px;height:230px;max-width:900px}.col i{flex:1;background:var(--ac);border-radius:8px 8px 0 0;height:0;transition:height 1.1s cubic-bezier(.2,.8,.2,1);position:relative}.on .col i{height:var(--h)}
+.col i u{position:absolute;top:-22px;left:50%;transform:translateX(-50%);font:800 11px Archivo,Arial,sans-serif;text-decoration:none}
+.lab{display:flex;gap:5px;max-width:900px;margin-top:6px}.lab s{flex:1;white-space:nowrap;font-size:10px;font-weight:800;text-align:center;text-decoration:none;opacity:.75}
+.rv>*{opacity:0;transform:translateY(26px);transition:.7s}.on .rv>*{opacity:1;transform:none}.on .rv>*:nth-child(2){transition-delay:.12s}.on .rv>*:nth-child(3){transition-delay:.24s}.on .rv>*:nth-child(4){transition-delay:.36s}
+.note{font-size:12.5px;opacity:.7;margin-top:24px;max-width:90ch;line-height:1.45;text-wrap:balance}
+.tag{display:inline-block;background:#FFE14D;color:#111;font:800 14px/1.3 Archivo,Arial,sans-serif;padding:11px 18px;border-radius:99px;margin-top:22px;max-width:100%}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,80px);align-items:center;max-width:1180px}
+.hero h1{font-size:clamp(34px,5.6vw,82px)}
+.day{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(12px);border-radius:28px;padding:clamp(18px,2.4vw,30px)}
+.day .k{margin-bottom:6px}.day h3{font:900 clamp(20px,2.6vw,30px) Unbounded,sans-serif;letter-spacing:-.04em;margin-bottom:6px}
+.day p{font-size:14px;font-weight:500;opacity:.8;line-height:1.4}
+.day .row{grid-template-columns:repeat(3,1fr);margin-top:18px;gap:10px}
+.day .card{padding:13px 14px;border-radius:18px}.day .card b{font-size:clamp(16px,1.8vw,22px)}.day .card span{font-size:11px}
+@media(max-width:820px){.hero{grid-template-columns:1fr;gap:26px}.day .row{grid-template-columns:repeat(2,1fr)}}
+h2{text-wrap:balance}
+.r4{grid-template-columns:repeat(4,1fr)}@media(max-width:560px){.r4{grid-template-columns:repeat(2,1fr)}}
+.tc{position:relative;overflow:hidden}.tc .mi{position:absolute;left:-4%;bottom:-3%;width:108%;z-index:0;pointer-events:none}.tc::after{content:"";position:absolute;inset:auto 0 0 0;height:42%;background:linear-gradient(transparent,rgba(10,10,18,.78));z-index:0}.tc>div{position:relative;z-index:1}.tc>div p,.tc>div h3{text-shadow:0 2px 12px rgba(0,0,0,.55)}
+.nsv{position:absolute;right:clamp(0px,2vw,40px);top:38%;width:min(26vw,300px);margin-top:calc(min(26vw,300px)/-2);color:var(--ac);opacity:.72;filter:drop-shadow(0 0 18px rgba(141,181,99,.45));animation:nspin 18s linear infinite;pointer-events:none}
+@keyframes nspin{to{transform:rotate(360deg)}}
+.nkbig{filter:none;text-shadow:0 0 22px rgba(141,181,99,.45),0 0 70px rgba(141,181,99,.3);animation:npul 1.6s ease-in-out infinite alternate;transform-origin:left center}
+@keyframes npul{to{text-shadow:0 0 32px rgba(141,181,99,.55),0 0 100px rgba(141,181,99,.38);transform:scale(1.03)}}
+@media(max-width:700px){.nsv{opacity:.22;width:70vw;margin-top:-35vw;right:-12vw}}
+.split{display:flex;gap:44px;flex-wrap:wrap;align-items:center}
+.tc{width:min(250px,70vw);aspect-ratio:3/4.1;border-radius:26px;background:linear-gradient(155deg,var(--ac),#15151c 75%);padding:20px;transform:rotate(-4deg);display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 24px 60px rgba(0,0,0,.5),inset 0 0 0 2px rgba(255,255,255,.25)}
+.tc h3{font:900 34px Unbounded,Impact,sans-serif;letter-spacing:-.05em}.tc p{font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.1em;line-height:1.8}.tc b{font-family:Unbounded,Impact,sans-serif;font-size:20px}
+.rc{max-width:620px;background:#f4f1e8;color:#111;border-radius:6px;padding:26px 26px 30px;font-family:ui-monospace,Menlo,monospace;transform:rotate(1.2deg);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.rc h3{font:900 20px Unbounded,Impact,sans-serif;text-align:center;margin-bottom:4px}.rc small{display:block;text-align:center;font-size:11px;margin-bottom:16px}
+.rc div{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1.5px dashed #999;font-size:14px;font-weight:700}
+@media(max-width:560px){.b{grid-template-columns:96px 1fr 52px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* ---- site additions ---- */
+#up{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:70px clamp(22px,6vw,90px) 60px;position:relative;overflow:hidden;background:#07130c;--ac:#1DB954;--a2:#5B2EFF}
+#up .in{max-width:860px}
+#up h1{font-size:clamp(40px,8vw,104px);margin-bottom:18px}
+.steps{margin:22px 0 26px;display:grid;gap:10px;max-width:640px;counter-reset:s}
+.steps li{list-style:none;counter-increment:s;display:flex;gap:12px;font-weight:500;line-height:1.4;font-size:15px}
+.steps li::before{content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;background:var(--ac);color:#06210f;font:900 13px Unbounded,sans-serif;display:grid;place-items:center}
+.steps a{color:var(--ac)}
+.drop{border:2px dashed rgba(255,255,255,.35);border-radius:28px;padding:34px 22px;text-align:center;cursor:pointer;background:rgba(255,255,255,.05);max-width:640px;transition:.2s}
+.drop.hv,.drop:hover{border-color:var(--ac);background:rgba(255,255,255,.1)}
+.drop b{display:block;font:900 20px Unbounded,sans-serif;letter-spacing:-.03em;margin-bottom:6px}.drop span{opacity:.75;font-size:14px}
+#opts{display:none;max-width:640px;margin-top:22px}
+#opts .row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:14px 0}
+#opts label{font:800 11px Archivo,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;opacity:.8;display:block}
+#opts input,#opts select{width:100%;margin-top:6px;padding:11px 12px;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font:500 14px Archivo,Arial,sans-serif;color-scheme:dark}
+#opts option{color:#000}
+.go{margin-top:6px;border:0;border-radius:99px;background:var(--ac);color:#06210f;font:900 14px Unbounded,sans-serif;letter-spacing:-.02em;padding:15px 26px;cursor:pointer}
+.go:hover{filter:brightness(1.1)}
+#msg{margin-top:14px;font-weight:500;min-height:22px;font-size:14px}#msg.err{color:#ff8a8a}
+.fine{font-size:12px;opacity:.6;margin-top:30px;max-width:64ch;line-height:1.5}
+#bar{position:fixed;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:30;display:none;gap:8px}
+#bar button{font:800 12px Archivo,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:rgba(20,20,28,.85);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(10px);padding:11px 16px;border-radius:99px;cursor:pointer}
+#bar button:hover{background:rgba(45,45,60,.95)}
+.pgx{display:none}
+
+.drop{display:block}
+</style></head><body>
+<div id="pg" style="display:none"></div>
+<main id="m"></main>
+<div id="up"><div class="bl b1"></div><div class="bl b2"></div><div class="in">
+<div class="k">Black Ops 7 · Wrapped</div>
+<h1>BO7Wrapped</h1>
+<p class="sub">Turn your Activision data file into a Wrapped-style story of your Black Ops 7 year: K/D, nukes, maps, operators, Zombies and more.</p>
+<ol class="steps">
+<li><span>Request your data from <a href="https://support.activision.com/privacy" target="_blank" rel="noopener">Activision's Privacy &amp; Data Protection Portal</a>. Choose "Access My Personal Information" (a Subject Access Request) and include your Call of Duty game data. It can take a few days.</span></li>
+<li><span>When Activision sends your report, save the <b>.html</b> file.</span></li>
+<li><span>Drop it below. It is read in your browser and never uploaded.</span></li>
+</ol>
+<label class="drop" id="drop"><input id="file" type="file" accept=".html,.htm,text/html" hidden><b>Drop your Activision .html file here</b><span>or click to choose it. Large files (20 MB+) are fine.</span></label>
+<div id="msg" aria-live="polite"></div>
+<div id="opts"><div class="row2"><div><label for="from">From</label><input id="from" type="date"></div><div><label for="to">To</label><input id="to" type="date"></div><div><label for="tz">Your time zone</label><select id="tz"></select></div></div><button class="go" id="make" type="button">Make my Wrapped</button></div>
+<p class="fine">Your file stays on your device: this page has no server and sends nothing anywhere. Your file contains personal details, so only share the finished slides. Numbers come straight from the file. Kills are capped at 125 per match in the export, and matches that don't count toward lifetime stats (such as ranked and other playlists) are left out, so totals can differ from the in-game screen. Black Ops 7 only. Not affiliated with or endorsed by Activision. Call of Duty is a trademark of Activision.</p>
+</div></div>
+<div id="bar"><button id="exp" type="button" title="Saves every slide as a 754 × 822 PDF page">Export slides (PDF)</button><button id="again" type="button">New file</button></div>
+<script>
+const $=id=>document.getElementById(id);
+const N=x=>Number(x).toLocaleString('en-US'),f2=x=>(+x).toFixed(2),cm=v=>v>=1e6?(+(v/1e6).toFixed(2))+'M':v>=1e5?Math.round(v/1e3)+'K':N(v);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const dec=s=>s.replace(/&amp;/g,'&').replace(/&#x27;|&#39;/g,"'").replace(/&quot;/g,'"').replace(/&lt;/g,'<').replace(/&gt;/g,'>').trim();
+const num=v=>{const x=parseFloat(v);return isFinite(x)?x:0};
+const D8=s=>{if(!s)return null;const d=new Date(String(s).trim().replace(' ','T')+(/Z|[+-]\d\d:?\d\d$/.test(s)?'':'Z'));return isNaN(d)?null:d};
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const pretty=s=>/\./.test(s)?String(s):String(s).toLowerCase().replace(/(^|[\s/-])([a-z])/g,(m,a,b)=>a+b.toUpperCase());
+const pl=(n,a,b)=>n===1?a:b,fh=v=>v<10?v.toFixed(1):N(Math.round(v));
+const pick=(a,seed)=>a[Math.abs(seed)%a.length];
+/* ---------- parsing ---------- */
+function parseTable(h){const rows=h.match(/<tr[\s\S]*?<\/tr>/g)||[];if(rows.length<2)return[];const cells=r=>(r.match(/<t[hd][^>]*>[\s\S]*?<\/t[hd]>/g)||[]).map(c=>dec(c.replace(/<[^>]*>/g,'')));const hd=cells(rows[0]),out=[];for(let i=1;i<rows.length;i++){const c=cells(rows[i]),o={};for(let j=0;j<hd.length;j++)o[hd[j]]=c[j]??'';out.push(o)}return out}
+function readBO7(txt){const m=txt.match(/<h1>\s*Call of Duty: Black Ops 7\s*<\/h1>/);if(!m)return null;const nx=txt.indexOf('<h1>',m.index+10),seg=txt.slice(m.index,nx<0?undefined:nx);
+ const get=name=>{const i=seg.indexOf(name);if(i<0)return[];const a=seg.indexOf('<table',i);if(a<0)return[];const b=seg.indexOf('</table>',a);return parseTable(seg.slice(a,b<0?undefined:b))};
+ return{mp:get('Multiplayer Match Data'),zm:get('Zombies Match Data'),cp:get('Campaign Checkpoint Data')}}
+/* ---------- time zone helpers ---------- */
+const mkTZ=tz=>{const f=new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',weekday:'long'});return d=>{const o={};f.formatToParts(d).forEach(p=>o[p.type]=p.value);return{ymd:`${o.year}-${o.month}-${o.day}`,h:+o.hour%24,mi:+o.minute,wd:o.weekday}}};
+const t12=L=>`${(L.h%12)||12}:${String(L.mi).padStart(2,'0')} ${L.h<12?'AM':'PM'}`;
+const fmtD=y=>{const[a,b,c]=y.split('-');return`${MON[+b-1]} ${+c}, ${a}`};
+/* ---------- stats ---------- */
+const grp=(rows,key)=>{const m=new Map();rows.forEach(r=>{const k=key(r);if(!m.has(k))m.set(k,{key:k,n:0,k:0,d:0,w:0});const g=m.get(k);g.n++;g.k+=r.k;g.d+=r.d;if(r.out==='win')g.w++});return[...m.values()].map(g=>({...g,kd:g.d?g.k/g.d:g.k}))};
+const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
+function compute(data,o){
+ const tz=mkTZ(o.tz),inR=l=>l.ymd>=o.from&&l.ymd<=o.to;
+ const R={};
+ /* multiplayer */
+ let all=data.mp.map(x=>{const ts=D8(x['UTC Timestamp']);if(!ts)return null;const st=D8(x['Match Start Timestamp'])||ts,en=D8(x['Match End Timestamp']);const L=tz(st);let du=en&&en>st?(en-st)/1000:0;if(du>14400)du=0;
+  return{g:x['Game Type'],id:x['Match ID'],ts,st,L,du,map:x.Map,out:(x['Match Outcome']||'').toLowerCase(),op:x.Operator,k:num(x.Kills),d:num(x.Deaths),a:num(x.Assists),hs:num(x.Headshots),sh:num(x.Shots),hi:num(x.Hits),sc:num(x.Score),dm:num(x['Damage Done']),sk:num(x['Longest Streak']),lg:num(x['Lifetime Games Played']),rk:num(x['Rank at Start']),pr:num(x['Prestige at Start'])}}).filter(r=>r&&inR(r.L));
+ let uq=0;const key=r=>r.id?r.id:'~'+(uq++);const dd=rows=>{const m=new Map();rows.forEach(r=>{const kk=key(r),p=m.get(kk);if(!p||r.k+r.d>p.k+p.d)m.set(kk,r)});return[...m.values()]};
+ const eg=dd(all.filter(r=>r.g==='ENDGAME'||r.g==='CO-OP CAMPAIGN'));
+ const oth=dd(all.filter(r=>r.g==='NO DATA'));
+ let mp=dd(all.filter(r=>!['ENDGAME','CO-OP CAMPAIGN','NO DATA','Benchmark Tool','T.E.D.D. Trials'].includes(r.g)));
+ /* drop matches that do not count toward lifetime stats (ranked / other playlists) */
+ R.excluded=0;const hasLg=mp.filter(r=>r.lg>0).length/(mp.length||1);
+ if(hasLg>.5){const s=[...mp].sort((a,b)=>a.lg-b.lg||a.ts-b.ts);let prev=-1;s.forEach(r=>{r.cnt=r.lg!==prev;prev=r.lg});const bad=s.filter(r=>!r.cnt).length;if(bad/s.length<.3){mp=s.filter(r=>r.cnt);R.excluded=bad}}
+ mp.sort((a,b)=>a.st-b.st);R.mp=mp.length>0;
+ const S={};R.S=S;
+ if(mp.length){
+  S.m=mp.length;S.k=sum(mp,r=>r.k);S.d=sum(mp,r=>r.d);S.kd=S.d?S.k/S.d:S.k;S.a=sum(mp,r=>r.a);S.hs=sum(mp,r=>r.hs);S.sh=sum(mp,r=>r.sh);S.hi=sum(mp,r=>r.hi);S.dm=sum(mp,r=>r.dm);
+  const W=mp.filter(r=>r.out==='win'),Lo=mp.filter(r=>r.out==='loss');S.w=W.length;S.l=Lo.length;S.kdw=sum(W,r=>r.k)/(sum(W,r=>r.d)||1);S.kdl=sum(Lo,r=>r.k)/(sum(Lo,r=>r.d)||1);
+  S.sec=sum(mp,r=>r.du);S.h=S.sec/3600;S.kpm=S.sec?S.k/(S.sec/60):0;
+  S.mk=mp.reduce((a,b)=>b.k>a.k?b:a);S.k30=mp.filter(r=>r.k>=30).length;S.k50=mp.filter(r=>r.k>=50).length;S.k100=mp.filter(r=>r.k>=100).length;
+  const cand=mp.filter(r=>r.k>=20);S.br=cand.length?cand.reduce((a,b)=>b.k/Math.max(b.d,.5)>a.k/Math.max(a.d,.5)?b:a):null;
+  const minN=(g,t)=>{for(const m of[25,15,8,4]){const a=g.filter(x=>x.n>=m);if(a.length>=t)return a}return g};
+  const gm=grp(mp,r=>r.map);S.maps=gm.sort((a,b)=>b.n-a.n);const gq=minN(gm,3);S.bestMaps=[...gq].sort((a,b)=>b.kd-a.kd).slice(0,6);S.worstMap=[...gq].sort((a,b)=>a.kd-b.kd)[0];
+  S.modes=grp(mp,r=>r.g).sort((a,b)=>b.n-a.n);S.ops=grp(mp,r=>r.op).sort((a,b)=>b.n-a.n);
+  const opq=S.ops.filter(x=>x.n>=Math.max(10,S.m*.02));S.bestOp=[...(opq.length?opq:S.ops)].sort((a,b)=>b.kd-a.kd)[0];
+  /* prestige master levels */
+  const pm=mp.filter(r=>r.pr>=11&&r.rk>=55);const bands=[[56,100,'Level 56–100'],[101,200,'Level 101–200'],[201,300,'Level 201–300'],[301,400,'Level 301–400'],[401,500,'Level 401–500'],[501,600,'Level 501–600'],[601,700,'Level 601–700'],[701,800,'Level 701–800'],[801,900,'Level 801–900'],[901,998,'Level 901–999'],[999,9999,'Level 1000+']];
+  S.lv=bands.map(([a,b,l])=>{const x=pm.filter(r=>r.rk>=a&&r.rk<=b);return[l,sum(x,r=>r.k)/(sum(x,r=>r.d)||1),x.length]}).filter(x=>x[2]>=1);S.pmN=pm.length;
+  S.mo=grp(mp,r=>r.L.ymd.slice(0,7)).sort((a,b)=>a.key<b.key?-1:1);
+  const big=S.mo.filter(x=>x.n>=50),mid=S.mo.filter(x=>x.n>=20);S.peak=[...(big.length?big:mid.length?mid:S.mo)].sort((a,b)=>b.kd-a.kd)[0];
+  const dy=grp(mp,r=>r.L.ymd).filter(x=>x.n>=5).sort((a,b)=>b.kd-a.kd);S.hot=dy[0]||null;
+  /* nukes (30+ kill streak) */
+  S.nk=mp.filter(r=>r.sk>=30).length;S.near=mp.filter(r=>r.sk>=25&&r.sk<30).length;S.maxSk=Math.max(...mp.map(r=>r.sk));S.sk20=mp.filter(r=>r.sk>=20).length;
+  const nm=grp(mp.filter(r=>r.sk>=30),r=>r.map).sort((a,b)=>b.n-a.n);S.nkMaps=nm;
+  /* when */
+  S.hh=Array(24).fill(0);mp.forEach(r=>S.hh[r.L.h]++);const wd={};mp.forEach(r=>wd[r.L.wd]=(wd[r.L.wd]||0)+1);S.wd=Object.entries(wd).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+  /* first day */
+  const fd=mp[0].L.ymd,day=mp.filter(r=>r.L.ymd===fd);S.day={ymd:fd,n:day.length,first:day[0].L,last:day[day.length-1].L,k:sum(day,r=>r.k),d:sum(day,r=>r.d),w:day.filter(r=>r.out==='win').length,l:day.filter(r=>r.out==='loss').length,h:sum(day,r=>r.du)/3600,best:day.reduce((a,b)=>b.k>a.k?b:a)};
+ }
+ /* zombies */
+ let zr=data.zm.map(x=>{const st=D8(x['Match Start Timestamp'])||D8(x['UTC Timestamp']);if(!st)return null;return{id:x['Match ID'],L:tz(st),map:x.Map,g:x['Game Type'],rd:num(x['Round Number']),ms:num(x['Match Time MS']),k:num(x.Eliminations),el:num(x['Elite Eliminations']),sp:num(x['Special Eliminations']),cr:num(x['Critical Kills']),pap:num(x['PAP Weapon Eliminations']),lg:num(x['Legendary Weapon Eliminations']),os:num(x['One Shot kills']),es:num(x.Essence),dr:num(x['Door Buys']),rv:num(x.Revives),solo:x['Is Solo Match']==='Yes',ex:x['Exfil Success']==='Yes',pc:num(x['Total Player Connections'])}}).filter(r=>r&&inR(r.L)&&r.pc<=12&&r.rd<900);
+ zr=dd2(zr);function dd2(rows){const m=new Map();rows.forEach(r=>{const kk=key(r),p=m.get(kk);if(!p||r.k>p.k)m.set(kk,r)});return[...m.values()]}
+ const Z={};R.Z=Z;R.zm=zr.length>0;
+ if(zr.length){Z.m=zr.length;Z.k=sum(zr,r=>r.k);Z.h=sum(zr,r=>r.ms)/3.6e6;Z.best=zr.reduce((a,b)=>b.rd>a.rd?b:a);Z.rounds=sum(zr,r=>r.rd);Z.pap=sum(zr,r=>r.pap);Z.lg=sum(zr,r=>r.lg);Z.os=sum(zr,r=>r.os);Z.cr=sum(zr,r=>r.cr);Z.sp=sum(zr,r=>r.sp);Z.el=sum(zr,r=>r.el);Z.dr=sum(zr,r=>r.dr);Z.rv=sum(zr,r=>r.rv);Z.es=sum(zr,r=>r.es);Z.solo=zr.filter(r=>r.solo).length;Z.ex=zr.filter(r=>r.ex).length;Z.mk=zr.reduce((a,b)=>b.k>a.k?b:a);
+  const m=new Map();zr.forEach(r=>{const g=m.get(r.map)||{map:r.map,n:0,h:0,best:0};g.n++;g.h+=r.ms/3.6e6;g.best=Math.max(g.best,r.rd);m.set(r.map,g)});Z.maps=[...m.values()].sort((a,b)=>b.h-a.h)}
+ /* endgame / co-op, campaign, other */
+ const E={};R.E=E;R.eg=eg.length>0;if(eg.length){E.n=eg.length;E.k=sum(eg,r=>r.k);E.h=sum(eg,r=>r.du)/3600;E.mk=eg.reduce((a,b)=>b.k>a.k?b:a);E.sc=Math.max(...eg.map(r=>r.sc));E.avg=E.k/E.n;E.k1000=eg.filter(r=>r.k>=1000).length;const mm={};eg.forEach(r=>mm[r.map]=(mm[r.map]||0)+1);E.maps=Object.entries(mm).sort((a,b)=>b[1]-a[1])}
+ const cpr=data.cp.map(x=>({L:tz(D8(x['UTC Timestamp'])||new Date(0)),ms:num(x['Participating Time In MS'])})).filter(r=>inR(r.L));
+ R.hours={zm:Z.h||0,mp:S.h||0,eg:E.h||0,oth:sum(oth,r=>r.du)/3600,cp:sum(cpr,r=>r.ms)/3.6e6};
+ R.othLabel=oth.length&&oth.every(r=>/^(Ascent|Descent)$/.test(r.map))?'Free Run':'Other modes';
+ R.tot=Object.values(R.hours).reduce((a,b)=>a+b,0);
+ return R}
+/* ---------- slides ---------- */
+const bars=(a,max,fmt=f2)=>`<div class="bars">${a.map(([l,v,s])=>`<div class="b"><span>${esc(l)}${s?`<small>${esc(s)}</small>`:''}</span><div class="t"><div class="f" style="--w:${Math.max(4,v/max*100)}%"></div></div><em>${fmt(v)}</em></div>`).join('')}</div>`;
+const cards=a=>`<div class="row">${a.map(([v,l])=>`<div class="card"><b>${v}</b><span>${l}</span></div>`).join('')}</div>`;
+const cards4=a=>cards(a).replace('class="row"','class="row r4"');
+const PAL=[['#1DB954','#5B2EFF','#07130c'],['#FF7AB8','#3D5AFE','#14060d'],['#FFE14D','#7B2FF7','#100e03'],['#9DB4FF','#00A38C','#09061a'],['#FF8A4C','#4B1FA8','#140803'],['#3DF0D0','#5B2EFF','#031412'],['#FF6B94','#1E3A8A','#14040b'],['#7AA2FF','#C2410C','#040815'],['#FFA3C2','#2D46B9','#140812'],['#8DB563','#5B2EFF','#0b1002'],['#B794FF','#00A38C','#0c0716'],['#4FC3FF','#7B2FF7','#030f16'],['#FF6A5E','#3B1AA8','#140404'],['#FFB020','#1D3FBF','#140a02'],['#3DFFB0','#6D28D9','#02120c'],['#FFD400','#2563EB','#141002'],['#4FE0EA','#A21CAF','#031316'],['#C58BFF','#0EA5A5','#0d0614'],['#1DB954','#5B2EFF','#07130c']];
+function buildSlides(R,o){
+ const S=R.S,Z=R.Z,E=R.E,out=[],seed=(S.m||0)+(Z.m||0)*7+(E.n||0);const add=h=>out.push(h);
+ const range=`${fmtD(o.from)} – ${fmtD(o.to)}`;
+ const top=a=>a[0];const name=s=>esc(pretty(s));
+ /* 1 hero / day one */
+ if(R.mp){const d=S.day;add(`<div class="hero"><div><div class="k rv">Black Ops 7 · ${range}</div><h1 class="rv">Black Ops 7<br>Wrapped</h1><p class="sub rv" style="margin-top:22px">Your year in Black Ops 7. Tap or scroll to start.</p></div><div class="day rv"><div class="k">Day one · ${d.first.wd.slice(0,3)}, ${fmtD(d.ymd)}</div><h3>${t12(d.first)} to ${t12(d.last)}.</h3><p>${N(d.n)} ${pl(d.n,'match','matches')}, first game to last game of your first day.</p>${cards([[N(d.n),pl(d.n,'match','matches')],[f2(d.d?d.k/d.d:d.k),'K/D'],[`${N(d.k)} / ${N(d.d)}`,'kills / deaths'],[`${d.w}–${d.l}`,'wins–losses'],[`${d.best.k}–${d.best.d}`,'best game · '+esc(d.best.map)],[d.h.toFixed(1)+'h','in-game time']])}</div></div>`)}
+ else add(`<div class="k rv">Black Ops 7 · ${range}</div><h1 class="rv" style="font-size:clamp(40px,9vw,120px)">Black Ops 7<br>Wrapped</h1>`);
+ /* 2 hours */
+ const H=R.hours,hb=[['Zombies',H.zm],['Multiplayer',H.mp],['Endgame & Co-op',H.eg],[R.othLabel,H.oth],['Solo campaign',H.cp]].filter(x=>x[1]>=.05);
+ if(R.tot>0)add(`<div class="k rv">Time played</div><div class="big rv">${fh(R.tot)}</div><h2 class="rv">${R.tot===1?'hour':'hours'} of in-game match time.</h2>${bars(hb,Math.max(...hb.map(x=>x[1])),v=>fh(v)+'h')}<p class="note">In-game time only: time inside matches, from match start to match end. Menus, lobbies and loading screens are not counted, so your total time in the game is higher.</p>`);
+ if(R.mp){
+  /* K/D */
+  add(`<div class="k rv">Multiplayer K/D</div><div class="big rv">${f2(S.kd)}</div><h2 class="rv">${N(S.k)} kills. ${N(S.d)} deaths.</h2>${cards4([[N(S.m),pl(S.m,'match','matches')],[f2(S.kdw),'K/D in wins'],[f2(S.kdl),'K/D in losses'],[S.kpm.toFixed(2),'kills / minute'],[N(S.mk.k),'most kills, one match'],[N(S.w),pl(S.w,'win','wins')],[N(S.l),pl(S.l,'loss','losses')],[N(S.a),pl(S.a,'assist','assists')]])}<div class="tag rv">Kills per match are capped at 125 and some modes, like T.E.D.D. Trials, aren't counted. That lowers K/D a little.</div>`);
+  /* levels */
+  if(S.lv.length>=1)add(`<div class="k rv">K/D by level</div><h2 class="rv">Your K/D at Prestige Master.</h2>${bars(S.lv.map(([b,k,c])=>[b,k,c+(c==1?' game':' games')]),Math.max(3,...S.lv.map(x=>x[1]))*1.05)}<p class="note">Prestige Master, levels 56 to 1000</p>`);
+  /* months */
+  if(S.mo.length>=2){const mx=Math.max(...S.mo.map(x=>x.kd),1);const pk=S.peak,[py,pm]=pk.key.split('-');add(`<div class="k rv">Month by month</div><h2 class="rv">${S.mo.length>=8?'Your K/D, all year.':'Your K/D, month by month.'}</h2><div class="col">${S.mo.map(x=>`<i style="--h:${Math.min(100,x.kd/mx*100)}%;${x.n<20?'opacity:.5':''}"><u>${f2(x.kd)}</u></i>`).join('')}</div><div class="lab">${S.mo.map(x=>`<s>${MON[+x.key.slice(5)-1]}</s>`).join('')}</div><p class="note" style="margin-top:30px">Best month: ${MON[+pm-1]} ${py} at ${f2(pk.kd)} over ${N(pk.n)} matches. ${S.hot?`Hottest day: ${fmtD(S.hot.key)}, ${f2(S.hot.kd)} K/D over ${S.hot.n} matches. `:''}Faded months have under 20 matches.</p>`)}
+  /* maps */
+  if(S.bestMaps.length>=3){const bm=S.bestMaps[0];add(`<div class="k rv">Best maps by K/D</div><h2 class="rv">${pick([`${name(bm.key)} is your playground.`,`You own ${name(bm.key)}.`,`${name(bm.key)}: where it all clicks.`],seed)}</h2>${bars(S.bestMaps.map(x=>[x.key,x.kd,x.n+pl(x.n,' game',' games')]),Math.max(3,bm.kd*1.05))}<p class="note">Maps with the most games only. Toughest map: ${esc(S.worstMap.key)} (${f2(S.worstMap.kd)}).</p>`)}
+  if(S.maps.length){const tm=S.maps[0],sh=tm.n/S.m,t5=S.maps.slice(0,5);add(`<div class="k rv">Most played maps</div><h2 class="rv">${sh>=.3?pick([`${name(tm.key)}, Again.`,`${name(tm.key)} was home.`,`Just one more on ${name(tm.key)}.`],seed):sh>=.12?pick([`${name(tm.key)} was your spot.`,`A whole lot of ${name(tm.key)}.`],seed):`${S.maps.length} maps. No real favorite.`}</h2>${bars(t5.map(x=>[x.key,x.n,f2(x.kd)+' K/D']),t5[0].n,v=>N(v))}<p class="note">${N(tm.n)} ${pl(tm.n,'match','matches')} on ${esc(tm.key)}. That is ${Math.round(sh*100)}% of all your multiplayer.</p>`)}
+  /* modes */
+  if(S.modes.length){const a=S.modes[0],b=S.modes[1],sh=a.n/S.m,t6=S.modes.slice(0,6),bk0=S.modes.filter(x=>x.n>=Math.max(10,S.m*.02)),bk=[...(bk0.length?bk0:S.modes)].sort((x,y)=>y.kd-x.kd).slice(0,4);
+   add(`<div class="k rv">Favorite modes</div><h2 class="rv">${sh>=.6||!b?`${esc(a.key)} loyalist.`:`${esc(a.key)} & ${esc(b.key)} duo.`}</h2>${bars(t6.map(x=>[x.key,x.n,f2(x.kd)+' K/D']),t6[0].n,v=>N(v))}<p class="note">Best K/D: ${bk.map(x=>`${esc(x.key)} ${f2(x.kd)}`).join(', ')}.</p>`)}
+  /* operators */
+  if(S.ops.length){const a=S.ops[0],bo=S.bestOp,same=a.key===bo.key,t6=S.ops.slice(0,6);
+   add(`<div class="k rv">Operators</div><h2 class="rv">${same?pick([`${name(a.key)} did it all.`,`${name(a.key)}: most played, best K/D.`],seed):pick([`${name(a.key)} on the menu, ${name(bo.key)} on the scoreboard.`,`${name(a.key)} ran the lobby. ${name(bo.key)} ran the scoreboard.`,`${name(a.key)} for the grind, ${name(bo.key)} for the stats.`],seed)}</h2><div class="split"><div class="tc rv"><div><p>Most played</p><h3>${name(a.key)}</h3></div><div><p>${N(a.n)} ${pl(a.n,'match','matches')}<br>${f2(a.kd)} K/D</p></div></div><div style="flex:1;min-width:280px">${bars(t6.map(x=>[pretty(x.key),x.kd,x.n+pl(x.n,' match',' matches')]),Math.max(3,...t6.map(x=>x.kd))*1.05)}</div></div>`)}
+  /* nukes */
+  {const m1=S.nkMaps[0];add(`<svg class="nsv" viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor"><path d="M73.0 10.16A46 46 0 0 0 27.0 10.16L42.0 36.14A16 16 0 0 1 58.0 36.14Z"/><path d="M4.0 50.0A46 46 0 0 0 27.0 89.84L42.0 63.86A16 16 0 0 1 34.0 50.0Z"/><path d="M73.0 89.84A46 46 0 0 0 96.0 50.0L66.0 50.0A16 16 0 0 1 58.0 63.86Z"/><circle cx="50" cy="50" r="9"/></g></svg><div class="k rv">Nukes</div><div class="big rv nkbig">${S.nk}</div><h2 class="rv">${S.nk?'tactical nukes called in.':S.near?'nukes. So close, though.':'nukes. Not yet.'}</h2>${cards([[S.maxSk,'longest streak'],[S.near,'near-nukes, streaks of 25–29'],[m1?`${m1.n} on ${esc(m1.key)}`:'—',m1?'most nukes on one map':'no nukes yet'],[S.nk?'1 in '+Math.round(S.m/S.nk):'—','matches ends in a nuke']])}`)}
+  /* big games */
+  add(`<div class="k rv">Big games</div><div class="big rv">${S.k50}</div><h2 class="rv">matches with 50+ kills.</h2>${cards([[N(S.k30),'30+ kill games'],[N(S.k100),'100+ kill games'],[N(S.mk.k),'most kills, one match'],[S.br?`${S.br.k}–${S.br.d}`:'—','best ratio'+(S.br?' · '+esc(S.br.map):'')]])}`);
+  /* aim */
+  add(`<div class="k rv">Aim report</div><div class="big rv">${S.k?(100*S.hs/S.k).toFixed(1):0}%</div><h2 class="rv">of kills were headshots.</h2>${cards([[N(S.hs),pl(S.hs,'headshot','headshots')],[(S.sh?100*S.hi/S.sh:0).toFixed(1)+'%','accuracy'],[cm(S.dm),'damage dealt'],[N(S.a),'assists']])}`);
+ }
+ /* zombies */
+ if(R.zm){
+  add(`<div class="k rv">Zombies</div><div class="big rv">${Z.k>=1e6?(Z.k/1e6).toFixed(2)+'M':N(Z.k)}</div><h2 class="rv">zombies eliminated.</h2>${cards([[N(Z.m),pl(Z.m,'match','matches')],[fh(Z.h)+'h','survived'],[Z.best.rd,'best round'],[cm(Z.mk.k),'kills, one game']])}`);
+  const tm=Z.maps[0],sh=tm.h/Z.h;add(`<div class="k rv">Zombies maps</div><h2 class="rv">${sh>=.5?`${esc(tm.map)}. Again.`:'Zombies world tour.'}</h2>${bars(Z.maps.slice(0,5).map(x=>[x.map,x.h,`best round ${x.best} · ${x.n}${pl(x.n,' game',' games')}`]),tm.h,v=>N(Math.round(v))+'h')}`);
+  add(`<div class="k rv">Zombie arsenal</div><h2 class="rv">${Z.pap>=Z.k*.4?'Pack-a-Punch loyalist.':'Your Zombies toolkit.'}</h2>${cards([[cm(Z.pap),'Pack-a-Punched kills'],[cm(Z.lg),'Legendary rarity kills'],[cm(Z.os),'one-shot kills'],[cm(Z.cr),'critical kills'],[cm(Z.sp),'Special enemy kills'],[N(Z.el),'Elite enemy kills'],[N(Z.dr),'doors bought'],[N(Z.rv),'revives']])}`);
+  add(`<div class="k rv">Zombies essence</div><div class="big rv" style="font-size:clamp(56px,14vw,190px)">${Z.es>=1e6?(Z.es/1e6).toFixed(1)+'M':N(Z.es)}</div><h2 class="rv">essence earned.</h2>${cards([[N(Z.solo),'solo matches'],[N(Z.ex),'exfils completed'],[Z.best.rd,'highest round'],[N(Z.rounds),'rounds completed']])}`)}
+ /* endgame */
+ if(R.eg)add(`<div class="k rv">Endgame & Co-op Campaign</div><div class="big rv">${cm(E.k)}</div><h2 class="rv">kills against the AI.</h2>${cards([[N(E.n),'matches played'],[N(Math.round(E.avg)),'avg kills per match'],[N(E.mk.k),'most kills in one match'],[N(E.k1000),'1,000+ kill matches'],[N(E.sc),'highest score, one match'],[fh(E.h)+'h','in-game time']])}<p class="note">Most played: ${E.maps.slice(0,4).map(x=>`${esc(x[0])} (${x[1]})`).join(', ')}.</p>`);
+ /* when */
+ if(R.mp){const hh=S.hh,mx=Math.max(...hh);let bi=0,bv=-1;for(let i=0;i<24;i++){const v=hh[i]+hh[(i+1)%24]+hh[(i+2)%24];if(v>bv){bv=v;bi=i}}const pk=bi+1;
+  const lab=pk<5?'Prime time is the dead of night.':pk<11?'Early bird. Prime time is the morning.':pk<17?'Afternoon grinder.':pk<21?'Prime time is the evening.':'Prime time is late night.';
+  add(`<div class="k rv">When you play</div><h2 class="rv">${lab}</h2><div class="col">${hh.map(v=>`<i style="--h:${v/mx*100}%"></i>`).join('')}</div><div class="lab">${hh.map((v,i)=>`<s>${i%3?'':((i%12)||12)+(i<12?' AM':' PM')}</s>`).join('')}</div><p class="note" style="margin-top:30px">Your time zone (${esc(o.tz)}). ${S.wd.length>1?`${S.wd[0]}s and ${S.wd[1]}s were your busiest days.`:''}</p>`)}
+ /* receipt */
+ {const rows=[['Hours (in-game)',fh(R.tot)]];let title='Your Year.';
+  if(R.mp){const tm=S.maps[0],sh=tm.n/S.m,tmo=S.modes[0];rows.push(['Multiplayer matches',N(S.m)],['Kills / deaths',`${N(S.k)} / ${N(S.d)}`],['Multiplayer K/D',f2(S.kd)],['Win rate',(100*S.w/Math.max(1,S.w+S.l)).toFixed(0)+'%'],['Top map',pretty(tm.key)],['Top mode',tmo.key],['Top operator',pretty(S.ops[0].key)],['Nukes / near-nukes',`${S.nk} / ${S.near}`],['Most kills, one match',N(S.mk.k)],['Headshot rate',(100*S.hs/Math.max(1,S.k)).toFixed(1)+'%']);
+   if(S.bestMaps.length>=3)rows.splice(6,0,['Best K/D map',`${S.bestMaps[0].key} ${f2(S.bestMaps[0].kd)}`]);
+   title=sh>=.3?`${pretty(tm.key)}, Again.`:(R.zm&&Z.h>S.h?`Round ${Z.best.rd}.`:`${tmo.key} Season.`);rows.push(['Peak month',`${MON[+S.peak.key.slice(5)-1]} · ${f2(S.peak.kd)} K/D`])}
+  else if(R.zm)title=`Round ${Z.best.rd}.`;
+  if(R.zm)rows.push(['Zombies kills',Z.k>=1e6?(Z.k/1e6).toFixed(2)+'M':N(Z.k)],['Best Zombies round',Z.best.rd],['Zombies essence',(Z.es/1e6).toFixed(1)+'M']);
+  if(R.eg)rows.push(['Endgame & co-op kills',cm(E.k)]);
+  add(`<div class="k rv">Your year as a book</div><h2 class="rv">"${esc(title)}"</h2><div class="rc rv"><h3>BLACK OPS 7 · YOUR YEAR</h3><small>YOUR YEAR, RECEIPTED</small>${rows.map(r=>`<div>${esc(r[0])}<span>${esc(r[1])}</span></div>`).join('')}</div><p class="note">Counted per unique Match ID. ${R.mp?'K/D is multiplayer only. ':''}Hours are in-game match time.${R.excluded?` ${R.excluded} matches that don't count toward lifetime stats (ranked and other playlists) were left out.`:''} Not affiliated with Activision.</p>`)}
+ return out}
+/* ---------- app ---------- */
+let DATA=null,SLIDES=[];
+const inFile=$('file'),drop=$('drop'),msg=$('msg');
+const say=(t,e)=>{msg.textContent=t;msg.className=e?'err':''};
+async function onFile(f){if(!f)return;say('Reading your file… this can take a few seconds.');$('opts').style.display='none';
+ try{const txt=await f.text();if(!/Activision SAR Report|Call of Duty/.test(txt.slice(0,5000)))throw new Error('This doesn\'t look like the Activision data file. Use the .html report from your data request.');
+  const d=readBO7(txt);if(!d)throw new Error('No Black Ops 7 section was found in this file.');
+  if(!d.mp.length&&!d.zm.length)throw new Error('Found Black Ops 7, but it has no multiplayer or Zombies matches.');
+  DATA=d;const ds=[...d.mp,...d.zm].map(x=>(x['UTC Timestamp']||'').slice(0,10)).filter(x=>/^\d{4}-\d\d-\d\d$/.test(x)).sort();
+  $('from').value=ds[0];$('to').value=ds[ds.length-1];$('from').min=$('to').min=ds[0];$('from').max=$('to').max=ds[ds.length-1];
+  say(`Found ${N(d.mp.length)} multiplayer-section rows and ${N(d.zm.length)} Zombies rows, ${fmtD(ds[0])} to ${fmtD(ds[ds.length-1])}. Pick your dates and make your Wrapped.`);$('opts').style.display='block'}
+ catch(e){say(e.message,1)}}
+inFile.onchange=()=>onFile(inFile.files[0]);
+['dragenter','dragover'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('hv')}));
+['dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove('hv')}));
+drop.addEventListener('drop',e=>onFile(e.dataTransfer.files[0]));
+const tzs=(Intl.supportedValuesOf?Intl.supportedValuesOf('timeZone'):['UTC']),my=Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC';
+$('tz').innerHTML=[...new Set([my,...tzs])].map(z=>`<option${z===my?' selected':''}>${z}</option>`).join('');
+$('make').onclick=()=>{try{const o={from:$('from').value,to:$('to').value,tz:$('tz').value};if(!o.from||!o.to||o.from>o.to)return say('Pick a valid date range.',1);
+ const R=compute(DATA,o);if(!R.mp&&!R.zm&&!R.eg)return say('No matches in that date range.',1);SLIDES=buildSlides(R,o);show(SLIDES)}catch(e){say('Something went wrong: '+e.message,1);console.error(e)}};
+let cur=0;
+function sectionHTML(h,i,n,pgx){const[a,b,c]=PAL[i%PAL.length];return`<section id="s${i}" style="--ac:${a};--a2:${b};--bg:${c}"><div class="bl b1"></div><div class="bl b2"></div><div class="in">${h}</div>${pgx?`<div class="pgx">${Array.from({length:n},(_,j)=>`<i${j<=i?' class="d"':''}></i>`).join('')}</div>`:''}</section>`}
+function show(sl){$('up').style.display='none';$('m').innerHTML=sl.map((h,i)=>sectionHTML(h,i,sl.length)).join('');$('pg').innerHTML=sl.map(()=>'<i></i>').join('');$('pg').style.display='flex';$('bar').style.display='flex';scrollTo(0,0);
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');cur=+e.target.id.slice(1);[...$('pg').children].forEach((x,j)=>x.classList.toggle('d',j<=cur))}}),{threshold:.5});document.querySelectorAll('#m section').forEach(s=>io.observe(s))}
+const go=i=>{i=Math.max(0,Math.min(SLIDES.length-1,i));$('s'+i).scrollIntoView({behavior:'smooth'})};
+$('m').addEventListener('click',e=>{if(String(getSelection()))return;go(cur+(e.clientX>innerWidth*.35?1:-1))});
+addEventListener('keydown',e=>{if(!SLIDES.length)return;if(e.key=='ArrowRight'||e.key==' ')go(cur+1);if(e.key=='ArrowLeft')go(cur-1)});
+$('again').onclick=()=>{$('m').innerHTML='';$('pg').style.display='none';$('bar').style.display='none';$('up').style.display='flex';SLIDES=[];scrollTo(0,0)};
+/* ---------- export to PDF, one 754x822 page per slide ---------- */
+$('exp').onclick=()=>{const css=[...document.querySelectorAll('style')].map(s=>s.textContent).join('\n');
+ const rules=`P section{width:754px;height:822px;min-height:0;padding:70px 45px 44px;break-after:page;page-break-after:always;break-inside:avoid;scroll-snap-align:none}P section:last-child{break-after:auto;page-break-after:auto}P .rv>*{opacity:1!important;transform:none!important}P .f{width:var(--w)!important}P .col i{height:var(--h)!important}P *{animation:none!important;transition:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}P .pgx{display:flex;position:absolute;left:12px;right:12px;top:10px;gap:3px;z-index:20}P .pgx i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.28)}P .pgx i.d{background:#fff}`;
+ const body=SLIDES.map((h,i)=>sectionHTML(h,i,SLIDES.length,1).replace('<section','<section class="on"')).join('');
+ const doc=`<!DOCTYPE html><html class="pr"><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;900&family=Archivo:wght@500;800&display=swap" rel="stylesheet"><style>${css}@page{size:754px 822px;margin:0}html.pr,html.pr body{width:754px;overflow:visible;scroll-snap-type:none}@media print{${rules.replace(/P /g,'')}}${rules.replace(/P /g,'html.pr ')}</style></head><body><main id="m">${body}</main></body></html>`;
+ const f=document.createElement('iframe');f.style.cssText='position:fixed;left:-9999px;top:0;width:754px;height:822px;border:0';document.body.appendChild(f);f.srcdoc=doc;
+ f.onload=()=>{const w=f.contentWindow,d=f.contentDocument;(d.fonts?d.fonts.ready:Promise.resolve()).then(()=>setTimeout(()=>{d.querySelectorAll('section').forEach(s=>{const i=s.querySelector('.in');i.style.zoom='';const a=822-70-44,h=i.getBoundingClientRect().height;if(h>a)i.style.zoom=(a/h).toFixed(3)});w.addEventListener('afterprint',()=>f.remove());w.print()},600))}};
+
+</script></body></html>
