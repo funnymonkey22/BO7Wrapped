@@ -90,9 +90,13 @@ h2{text-wrap:balance}
 .bh{display:grid;grid-template-columns:minmax(100px,190px) 1fr 64px;gap:12px;margin-bottom:-4px}.bh em{grid-column:3;justify-self:end;white-space:nowrap;font:800 10px Archivo,Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em;opacity:.65}
 .rc{padding:14px 20px 12px;max-width:540px}.rc h3{font-size:15px}.rc small{margin-bottom:6px;font-size:10px}.rc div{padding:3px 0;font-size:11px}
 @media(max-width:560px){.bh{grid-template-columns:96px 1fr 52px}}
+#stage{display:none;position:fixed;inset:0;background:#070709;z-index:5;flex-direction:column;align-items:center;padding-top:8px;overflow:hidden}
+#sw{position:relative;overflow:hidden;border-radius:18px;box-shadow:0 20px 70px rgba(0,0,0,.6)}
+#story{position:absolute;left:0;top:0;width:810px;height:810px;border:0;transform-origin:0 0;background:#070709}
+#bar{left:50%;right:auto;transform:translateX(-50%);flex-wrap:wrap;justify-content:center;width:calc(100% - 16px);max-width:560px;gap:6px}
+@media(max-width:560px){#bar button{padding:8px 10px;font-size:9.5px;letter-spacing:.03em}}
 </style></head><body>
-<div id="pg" style="display:none"></div>
-<main id="m"></main>
+<div id="stage"><div id="sw"><iframe id="story" title="Your Wrapped"></iframe></div></div>
 <div id="up"><div class="bl b1"></div><div class="bl b2"></div><div class="in">
 <div class="k">Black Ops 7 · Wrapped</div>
 <h1>BO7Wrapped</h1>
@@ -286,20 +290,35 @@ $('tz').innerHTML=[...new Set([my,...tzs])].map(z=>`<option${z===my?' selected':
 $('make').onclick=()=>{try{const o={from:FROM,to:TO,tz:$('tz').value,mp:$('i_mp').checked,eg:$('i_eg').checked,zm:$('i_zm').checked,wz:$('i_wz').checked};if(!o.mp&&!o.eg&&!o.zm&&!o.wz)return say('Tick at least one part to include.',1);
  const R=compute(DATA,o);if(!R.mp&&!R.zm&&!R.eg&&!R.wz)return say('Nothing to show for the parts you picked.',1);SLIDES=buildSlides(R,o);AUD=auditHTML(R);show(SLIDES)}catch(e){say('Something went wrong: '+e.message,1);console.error(e)}};
 let cur=0;
+const SW=810,SH=810;
 function sectionHTML(h,i,n,pgx){const[a,b,c]=PAL[i%PAL.length];return`<section id="s${i}" style="--ac:${a};--a2:${b};--bg:${c}"><div class="bl b1"></div><div class="bl b2"></div><div class="in">${h}</div>${pgx?`<div class="pgx">${Array.from({length:n},(_,j)=>`<i${j<=i?' class="d"':''}></i>`).join('')}</div>`:''}</section>`}
-function show(sl){$('up').style.display='none';$('m').innerHTML=sl.map((h,i)=>sectionHTML(h,i,sl.length)).join('');$('pg').innerHTML=sl.map(()=>'<i></i>').join('');$('pg').style.display='flex';$('bar').style.display='flex';scrollTo(0,0);
- const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');cur=+e.target.id.slice(1);[...$('pg').children].forEach((x,j)=>x.classList.toggle('d',j<=cur))}}),{threshold:.5});document.querySelectorAll('#m section').forEach(s=>io.observe(s))}
-const go=i=>{i=Math.max(0,Math.min(SLIDES.length-1,i));$('s'+i).scrollIntoView({behavior:'smooth'})};
-$('m').addEventListener('click',e=>{if(String(getSelection()))return;go(cur+(e.clientX>innerWidth*.35?1:-1))});
-addEventListener('keydown',e=>{if(!SLIDES.length)return;if(e.key=='ArrowRight'||e.key==' ')go(cur+1);if(e.key=='ArrowLeft')go(cur-1)});
+const FONT='<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;900&family=Archivo:wght@500;800&display=swap" rel="stylesheet">';
+const allCss=()=>[...document.querySelectorAll('style')].map(s=>s.textContent).join('\n');
+function storyDoc(sl,css){
+ const body=sl.map((h,i)=>sectionHTML(h,i,sl.length)).join('');
+ return`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">${FONT}<style>${css}
+html,body{width:${SW}px;margin:0;background:#070709}html{scroll-snap-type:y mandatory}
+section{height:${SH}px;min-height:0;padding:70px 45px 44px}</style></head><body><div id="pg">${sl.map(()=>'<i></i>').join('')}</div><main id="m">${body}</main><script>
+var S=[].slice.call(document.querySelectorAll('section')),pg=document.getElementById('pg'),cur=0;
+function fit(){S.forEach(function(s){var i=s.querySelector('.in');i.style.zoom='';var a=${SH}-70-44,h=i.getBoundingClientRect().height;if(h>a)i.style.zoom=(a/h).toFixed(3)})}
+function go(i){i=Math.max(0,Math.min(S.length-1,i));S[i].scrollIntoView({behavior:'smooth'})}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');cur=S.indexOf(e.target);[].forEach.call(pg.children,function(x,j){x.classList.toggle('d',j<=cur)})}})},{threshold:.5});S.forEach(function(s){io.observe(s)});
+document.getElementById('m').addEventListener('click',function(e){if(String(getSelection()))return;go(cur+(e.clientX>innerWidth*.35?1:-1))});
+var lastNav=0,wt=null,locked=false;addEventListener('wheel',function(e){e.preventDefault();if(wt)clearTimeout(wt);wt=setTimeout(function(){locked=false},160);if(locked||Date.now()-lastNav<500||Math.abs(e.deltaY)<4)return;locked=true;lastNav=Date.now();go(cur+(e.deltaY>0?1:-1))},{passive:false});
+addEventListener('keydown',function(e){if(e.key=='ArrowRight'||e.key==' '||e.key=='ArrowDown'){e.preventDefault();go(cur+1)}if(e.key=='ArrowLeft'||e.key=='ArrowUp'){e.preventDefault();go(cur-1)}});
+(document.fonts?document.fonts.ready:Promise.resolve()).then(function(){fit();setTimeout(fit,400)});
+<\/script></body></html>`}
+function fitStage(){const s=Math.min(1,(innerWidth-12)/SW,(innerHeight-70)/SH),w=$('sw');w.style.width=SW*s+'px';w.style.height=SH*s+'px';$('story').style.transform=`scale(${s})`}
+addEventListener('resize',fitStage);
+function show(sl){$('up').style.display='none';$('stage').style.display='flex';$('bar').style.display='flex';fitStage();const f=$('story');f.onload=()=>{try{f.contentWindow.focus()}catch(e){}};f.srcdoc=storyDoc(sl,allCss());scrollTo(0,0)}
 $('aud').onclick=e=>{if(e.target===$('aud')||e.target.id==='audx')$('aud').style.display='none'};$('how').onclick=()=>{$('audc').innerHTML=AUD;$('aud').style.display='flex'};
-$('again').onclick=()=>{$('m').innerHTML='';$('pg').style.display='none';$('bar').style.display='none';$('up').style.display='flex';SLIDES=[];scrollTo(0,0)};
-/* ---------- export to PDF, one 754x822 page per slide ---------- */
+$('again').onclick=()=>{$('story').srcdoc='';$('stage').style.display='none';$('bar').style.display='none';$('up').style.display='flex';SLIDES=[];scrollTo(0,0)};
+/* ---------- export to PDF, one 790x819 page per slide ---------- */
 $('exp').onclick=()=>{const css=[...document.querySelectorAll('style')].map(s=>s.textContent).join('\n');
- const rules=`P section{width:754px;height:822px;min-height:0;padding:70px 45px 44px;break-after:page;page-break-after:always;break-inside:avoid;scroll-snap-align:none}P section:last-child{break-after:auto;page-break-after:auto}P .rv>*{opacity:1!important;transform:none!important}P .f{width:var(--w)!important}P .col i{height:var(--h)!important}P *{animation:none!important;transition:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}P .pgx{display:flex;position:absolute;left:12px;right:12px;top:10px;gap:3px;z-index:20}P .pgx i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.28)}P .pgx i.d{background:#fff}`;
+ const rules=`P section{width:${SW}px;height:${SH}px;min-height:0;padding:70px 45px 44px;break-after:page;page-break-after:always;break-inside:avoid;scroll-snap-align:none}P section:last-child{break-after:auto;page-break-after:auto}P .rv>*{opacity:1!important;transform:none!important}P .f{width:var(--w)!important}P .col i{height:var(--h)!important}P *{animation:none!important;transition:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}P .pgx{display:flex;position:absolute;left:12px;right:12px;top:10px;gap:3px;z-index:20}P .pgx i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.28)}P .pgx i.d{background:#fff}`;
  const body=SLIDES.map((h,i)=>sectionHTML(h,i,SLIDES.length,1).replace('<section','<section class="on"')).join('');
- const doc=`<!DOCTYPE html><html class="pr"><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;900&family=Archivo:wght@500;800&display=swap" rel="stylesheet"><style>${css}@page{size:754px 822px;margin:0}html.pr,html.pr body{width:754px;overflow:visible;scroll-snap-type:none}@media print{${rules.replace(/P /g,'')}}${rules.replace(/P /g,'html.pr ')}</style></head><body><main id="m">${body}</main></body></html>`;
- const f=document.createElement('iframe');f.style.cssText='position:fixed;left:-9999px;top:0;width:754px;height:822px;border:0';document.body.appendChild(f);f.srcdoc=doc;
- f.onload=()=>{const w=f.contentWindow,d=f.contentDocument;(d.fonts?d.fonts.ready:Promise.resolve()).then(()=>setTimeout(()=>{d.querySelectorAll('section').forEach(s=>{const i=s.querySelector('.in');i.style.zoom='';const a=822-70-44,h=i.getBoundingClientRect().height;if(h>a)i.style.zoom=(a/h).toFixed(3)});w.addEventListener('afterprint',()=>f.remove());w.print()},600))}};
+ const doc=`<!DOCTYPE html><html class="pr"><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;900&family=Archivo:wght@500;800&display=swap" rel="stylesheet"><style>${css}@page{size:${SW}px ${SH}px;margin:0}html.pr,html.pr body{width:${SW}px;overflow:visible;scroll-snap-type:none}@media print{${rules.replace(/P /g,'')}}${rules.replace(/P /g,'html.pr ')}</style></head><body><main id="m">${body}</main></body></html>`;
+ const f=document.createElement('iframe');f.style.cssText=`position:fixed;left:-9999px;top:0;width:${SW}px;height:${SH}px;border:0`;document.body.appendChild(f);f.srcdoc=doc;
+ f.onload=()=>{const w=f.contentWindow,d=f.contentDocument;(d.fonts?d.fonts.ready:Promise.resolve()).then(()=>setTimeout(()=>{d.querySelectorAll('section').forEach(s=>{const i=s.querySelector('.in');i.style.zoom='';const a=SH-70-44,h=i.getBoundingClientRect().height;if(h>a)i.style.zoom=(a/h).toFixed(3)});w.addEventListener('afterprint',()=>f.remove());w.print()},600))}};
 
 </script></body></html>
