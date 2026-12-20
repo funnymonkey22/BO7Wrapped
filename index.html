@@ -80,13 +80,23 @@ h2{text-wrap:balance}
 .pgx{display:none}
 
 .drop{display:block}
+.chk{display:flex;gap:10px;align-items:flex-start;font:500 13px Archivo,Arial,sans-serif;opacity:.9;margin:6px 0 14px;line-height:1.4;text-transform:none;letter-spacing:0}.chk input{width:auto;margin-top:2px}
+#aud{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.72);align-items:center;justify-content:center;padding:18px}.pnl{background:#12121a;border:1px solid rgba(255,255,255,.2);border-radius:22px;max-width:720px;width:100%;max-height:88vh;overflow:auto;padding:24px;position:relative;font:500 14px/1.5 Archivo,Arial,sans-serif}
+.pnl h3{font:900 22px Unbounded,Impact,sans-serif;letter-spacing:-.03em;margin-bottom:6px}.pnl h4{margin:20px 0 6px;font-size:14px;color:#8DB563}.pnl p{opacity:.85;margin:4px 0}.pnl table{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px}.pnl th,.pnl td{text-align:right;padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.12)}.pnl th:first-child,.pnl td:first-child{text-align:left}.pnl tr:last-child td{font-weight:800}
+#audx{position:sticky;top:0;float:right;font:800 12px Archivo,Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:8px 14px;cursor:pointer}
+@media print{#aud,#bar{display:none!important}}
+.fixed{font:500 14px Archivo,Arial,sans-serif;opacity:.9;margin:4px 0 12px}.picks{display:flex;flex-wrap:wrap;gap:6px 22px;margin:4px 0 12px}.picks .chk{margin:0}
+.rc .rf{display:block;border:0;font:500 10px Archivo,Arial,sans-serif;opacity:.5;text-align:center;padding:12px 0 0;margin:0;line-height:1.4}
+.bh{display:grid;grid-template-columns:minmax(100px,190px) 1fr 64px;gap:12px;margin-bottom:-4px}.bh em{grid-column:3;justify-self:end;white-space:nowrap;font:800 10px Archivo,Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em;opacity:.65}
+.rc{padding:14px 20px 12px;max-width:540px}.rc h3{font-size:15px}.rc small{margin-bottom:6px;font-size:10px}.rc div{padding:3px 0;font-size:11px}
+@media(max-width:560px){.bh{grid-template-columns:96px 1fr 52px}}
 </style></head><body>
 <div id="pg" style="display:none"></div>
 <main id="m"></main>
 <div id="up"><div class="bl b1"></div><div class="bl b2"></div><div class="in">
 <div class="k">Black Ops 7 · Wrapped</div>
 <h1>BO7Wrapped</h1>
-<p class="sub">Turn your Activision data file into a Wrapped-style story of your Black Ops 7 year: K/D, nukes, maps, operators, Zombies and more.</p>
+<p class="sub">Turn your Activision data file into a Wrapped-style story of your Black Ops 7 year: K/D, nukes, maps, operators, Zombies, Warzone and more.</p>
 <ol class="steps">
 <li><span>Request your data from <a href="https://support.activision.com/privacy" target="_blank" rel="noopener">Activision's Privacy &amp; Data Protection Portal</a>. Choose "Access My Personal Information" (a Subject Access Request) and include your Call of Duty game data. It can take a few days.</span></li>
 <li><span>When Activision sends your report, save the <b>.html</b> file.</span></li>
@@ -94,10 +104,11 @@ h2{text-wrap:balance}
 </ol>
 <label class="drop" id="drop"><input id="file" type="file" accept=".html,.htm,text/html" hidden><b>Drop your Activision .html file here</b><span>or click to choose it. Large files (20 MB+) are fine.</span></label>
 <div id="msg" aria-live="polite"></div>
-<div id="opts"><div class="row2"><div><label for="from">From</label><input id="from" type="date"></div><div><label for="to">To</label><input id="to" type="date"></div><div><label for="tz">Your time zone</label><select id="tz"></select></div></div><button class="go" id="make" type="button">Make my Wrapped</button></div>
-<p class="fine">Your file stays on your device: this page has no server and sends nothing anywhere. Your file contains personal details, so only share the finished slides. Numbers come straight from the file. Kills are capped at 125 per match in the export, and matches that don't count toward lifetime stats (such as ranked and other playlists) are left out, so totals can differ from the in-game screen. Black Ops 7 only. Not affiliated with or endorsed by Activision. Call of Duty is a trademark of Activision.</p>
+<div id="opts"><div class="row2"><div><label for="tz">Your time zone</label><select id="tz"></select></div></div><div class="fixed">Stats are counted from <b>Nov 13, 2025</b> to <b>Oct 23, 2026</b>.</div><div class="picks" role="group" aria-label="Include in your Wrapped"><div class="fixed" style="width:100%;margin:0 0 2px">Include in your Wrapped (untick to leave out):</div><label class="chk"><input type="checkbox" id="i_mp" checked> Multiplayer</label><label class="chk"><input type="checkbox" id="i_eg" checked> Endgame &amp; co-op campaign</label><label class="chk"><input type="checkbox" id="i_zm" checked> Zombies</label><label class="chk"><input type="checkbox" id="i_wz" checked> Warzone</label></div><button class="go" id="make" type="button">Make my Wrapped</button></div>
+<p class="fine">Your file stays on your device: this page has no server and sends nothing anywhere. Your file contains personal details, so only share the finished slides. Numbers come straight from the file. Black Ops 7 stops counting kills at 125 per match in the export, so totals can be a little lower than the in-game screen. Black Ops 7 and Warzone only. Not affiliated with or endorsed by Activision. Call of Duty is a trademark of Activision.</p>
 </div></div>
-<div id="bar"><button id="exp" type="button" title="Saves every slide as a 754 × 822 PDF page">Export slides (PDF)</button><button id="again" type="button">New file</button></div>
+<div id="aud" style="display:none"><div class="pnl"><button id="audx" type="button">Close</button><div id="audc"></div></div></div>
+<div id="bar"><button id="how" type="button">How kills were counted</button><button id="exp" type="button" title="Saves every slide as a 754 × 822 PDF page">Export slides (PDF)</button><button id="again" type="button">New file</button></div>
 <script>
 const $=id=>document.getElementById(id);
 const N=x=>Number(x).toLocaleString('en-US'),f2=x=>(+x).toFixed(2),cm=v=>v>=1e6?(+(v/1e6).toFixed(2))+'M':v>=1e5?Math.round(v/1e3)+'K':N(v);
@@ -105,15 +116,18 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const dec=s=>s.replace(/&amp;/g,'&').replace(/&#x27;|&#39;/g,"'").replace(/&quot;/g,'"').replace(/&lt;/g,'<').replace(/&gt;/g,'>').trim();
 const num=v=>{const x=parseFloat(v);return isFinite(x)?x:0};
 const D8=s=>{if(!s)return null;const d=new Date(String(s).trim().replace(' ','T')+(/Z|[+-]\d\d:?\d\d$/.test(s)?'':'Z'));return isNaN(d)?null:d};
+const FROM='2025-11-13',TO='2026-10-23';
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const pretty=s=>/\./.test(s)?String(s):String(s).toLowerCase().replace(/(^|[\s/-])([a-z])/g,(m,a,b)=>a+b.toUpperCase());
 const pl=(n,a,b)=>n===1?a:b,fh=v=>v<10?v.toFixed(1):N(Math.round(v));
 const pick=(a,seed)=>a[Math.abs(seed)%a.length];
 /* ---------- parsing ---------- */
 function parseTable(h){const rows=h.match(/<tr[\s\S]*?<\/tr>/g)||[];if(rows.length<2)return[];const cells=r=>(r.match(/<t[hd][^>]*>[\s\S]*?<\/t[hd]>/g)||[]).map(c=>dec(c.replace(/<[^>]*>/g,'')));const hd=cells(rows[0]),out=[];for(let i=1;i<rows.length;i++){const c=cells(rows[i]),o={};for(let j=0;j<hd.length;j++)o[hd[j]]=c[j]??'';out.push(o)}return out}
-function readBO7(txt){const m=txt.match(/<h1>\s*Call of Duty: Black Ops 7\s*<\/h1>/);if(!m)return null;const nx=txt.indexOf('<h1>',m.index+10),seg=txt.slice(m.index,nx<0?undefined:nx);
- const get=name=>{const i=seg.indexOf(name);if(i<0)return[];const a=seg.indexOf('<table',i);if(a<0)return[];const b=seg.indexOf('</table>',a);return parseTable(seg.slice(a,b<0?undefined:b))};
- return{mp:get('Multiplayer Match Data'),zm:get('Zombies Match Data'),cp:get('Campaign Checkpoint Data')}}
+function readBO7(txt){const get=(seg,name)=>{const i=seg.indexOf(name);if(i<0)return[];const a=seg.indexOf('<table',i);if(a<0)return[];const b=seg.indexOf('</table>',a);return parseTable(seg.slice(a,b<0?undefined:b))};
+ const out={mp:[],zm:[],cp:[],wz:[]},m=txt.match(/<h1>\s*Call of Duty: Black Ops 7\s*<\/h1>/);
+ if(m){const nx=txt.indexOf('<h1>',m.index+10),seg=txt.slice(m.index,nx<0?undefined:nx);out.mp=get(seg,'Multiplayer Match Data');out.zm=get(seg,'Zombies Match Data');out.cp=get(seg,'Campaign Checkpoint Data')}
+ const re=/<h1>\s*Call of Duty: Warzone( 2\.0| Caldera)?\s*<\/h1>/g;let w;while((w=re.exec(txt))){const nx=txt.indexOf('<h1>',w.index+10),seg=txt.slice(w.index,nx<0?undefined:nx);out.wz=out.wz.concat(get(seg,'Multiplayer Match Data'))}
+ if(!m&&!out.wz.length)return null;return out}
 /* ---------- time zone helpers ---------- */
 const mkTZ=tz=>{const f=new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',weekday:'long'});return d=>{const o={};f.formatToParts(d).forEach(p=>o[p.type]=p.value);return{ymd:`${o.year}-${o.month}-${o.day}`,h:+o.hour%24,mi:+o.minute,wd:o.weekday}}};
 const t12=L=>`${(L.h%12)||12}:${String(L.mi).padStart(2,'0')} ${L.h<12?'AM':'PM'}`;
@@ -126,15 +140,14 @@ function compute(data,o){
  const R={};
  /* multiplayer */
  let all=data.mp.map(x=>{const ts=D8(x['UTC Timestamp']);if(!ts)return null;const st=D8(x['Match Start Timestamp'])||ts,en=D8(x['Match End Timestamp']);const L=tz(st);let du=en&&en>st?(en-st)/1000:0;if(du>14400)du=0;
-  return{g:x['Game Type'],id:x['Match ID'],ts,st,L,du,map:x.Map,out:(x['Match Outcome']||'').toLowerCase(),op:x.Operator,k:num(x.Kills),d:num(x.Deaths),a:num(x.Assists),hs:num(x.Headshots),sh:num(x.Shots),hi:num(x.Hits),sc:num(x.Score),dm:num(x['Damage Done']),sk:num(x['Longest Streak']),lg:num(x['Lifetime Games Played']),rk:num(x['Rank at Start']),pr:num(x['Prestige at Start'])}}).filter(r=>r&&inR(r.L));
- let uq=0;const key=r=>r.id?r.id:'~'+(uq++);const dd=rows=>{const m=new Map();rows.forEach(r=>{const kk=key(r),p=m.get(kk);if(!p||r.k+r.d>p.k+p.d)m.set(kk,r)});return[...m.values()]};
+  return{g:x['Game Type'],id:x['Match ID'],ts,st,L,du,map:x.Map,out:(x['Match Outcome']||'').toLowerCase(),op:x.Operator,k:num(x.Kills),d:num(x.Deaths),a:num(x.Assists),hs:num(x.Headshots),sh:num(x.Shots),hi:num(x.Hits),sc:num(x.Score),dm:num(x['Damage Done']),sk:num(x['Longest Streak']),xp:num(x['Total XP']),lg:num(x['Lifetime Games Played']),rk:num(x['Rank at Start']),pr:num(x['Prestige at Start'])}}).filter(r=>r&&inR(r.L));
+ let uq=0;const key=r=>r.id?[r.id,+r.st,+r.en,r.k,r.d,r.sc,r.a,r.hs,r.sh,r.hi,r.dm,r.sk].join('|'):'~'+(uq++);const zkey=r=>r.id?[r.id,r.ms,r.k,r.rd,r.es,r.el,r.sp,r.cr,r.pap].join('|'):'~'+(uq++);const dd=rows=>{const m=new Map();rows.forEach(r=>{const kk=key(r),p=m.get(kk);if(!p||r.k+r.d>p.k+p.d)m.set(kk,r)});return[...m.values()]};
  const eg=dd(all.filter(r=>r.g==='ENDGAME'||r.g==='CO-OP CAMPAIGN'));
  const oth=dd(all.filter(r=>r.g==='NO DATA'));
- let mp=dd(all.filter(r=>!['ENDGAME','CO-OP CAMPAIGN','NO DATA','Benchmark Tool','T.E.D.D. Trials'].includes(r.g)));
- /* drop matches that do not count toward lifetime stats (ranked / other playlists) */
- R.excluded=0;const hasLg=mp.filter(r=>r.lg>0).length/(mp.length||1);
- if(hasLg>.5){const s=[...mp].sort((a,b)=>a.lg-b.lg||a.ts-b.ts);let prev=-1;s.forEach(r=>{r.cnt=r.lg!==prev;prev=r.lg});const bad=s.filter(r=>!r.cnt).length;if(bad/s.length<.3){mp=s.filter(r=>r.cnt);R.excluded=bad}}
- mp.sort((a,b)=>a.st-b.st);R.mp=mp.length>0;
+ const rawCore=all.filter(r=>!['ENDGAME','CO-OP CAMPAIGN','NO DATA','Benchmark Tool'].includes(r.g));
+ let mp=dd(rawCore);R.dupRows=rawCore.length-mp.length;R.dupKills=sum(rawCore,r=>r.k)-sum(mp,r=>r.k);R.cap=mp.filter(r=>r.k===125).length;
+ R.excluded=0;
+ mp.sort((a,b)=>a.st-b.st);R.mp=mp.length>0&&o.mp!==false;
  const S={};R.S=S;
  if(mp.length){
   S.m=mp.length;S.k=sum(mp,r=>r.k);S.d=sum(mp,r=>r.d);S.kd=S.d?S.k/S.d:S.k;S.a=sum(mp,r=>r.a);S.hs=sum(mp,r=>r.hs);S.sh=sum(mp,r=>r.sh);S.hi=sum(mp,r=>r.hi);S.dm=sum(mp,r=>r.dm);
@@ -161,20 +174,28 @@ function compute(data,o){
   const fd=mp[0].L.ymd,day=mp.filter(r=>r.L.ymd===fd);S.day={ymd:fd,n:day.length,first:day[0].L,last:day[day.length-1].L,k:sum(day,r=>r.k),d:sum(day,r=>r.d),w:day.filter(r=>r.out==='win').length,l:day.filter(r=>r.out==='loss').length,h:sum(day,r=>r.du)/3600,best:day.reduce((a,b)=>b.k>a.k?b:a)};
  }
  /* zombies */
- let zr=data.zm.map(x=>{const st=D8(x['Match Start Timestamp'])||D8(x['UTC Timestamp']);if(!st)return null;return{id:x['Match ID'],L:tz(st),map:x.Map,g:x['Game Type'],rd:num(x['Round Number']),ms:num(x['Match Time MS']),k:num(x.Eliminations),el:num(x['Elite Eliminations']),sp:num(x['Special Eliminations']),cr:num(x['Critical Kills']),pap:num(x['PAP Weapon Eliminations']),lg:num(x['Legendary Weapon Eliminations']),os:num(x['One Shot kills']),es:num(x.Essence),dr:num(x['Door Buys']),rv:num(x.Revives),solo:x['Is Solo Match']==='Yes',ex:x['Exfil Success']==='Yes',pc:num(x['Total Player Connections'])}}).filter(r=>r&&inR(r.L)&&r.pc<=12&&r.rd<900);
- zr=dd2(zr);function dd2(rows){const m=new Map();rows.forEach(r=>{const kk=key(r),p=m.get(kk);if(!p||r.k>p.k)m.set(kk,r)});return[...m.values()]}
- const Z={};R.Z=Z;R.zm=zr.length>0;
- if(zr.length){Z.m=zr.length;Z.k=sum(zr,r=>r.k);Z.h=sum(zr,r=>r.ms)/3.6e6;Z.best=zr.reduce((a,b)=>b.rd>a.rd?b:a);Z.rounds=sum(zr,r=>r.rd);Z.pap=sum(zr,r=>r.pap);Z.lg=sum(zr,r=>r.lg);Z.os=sum(zr,r=>r.os);Z.cr=sum(zr,r=>r.cr);Z.sp=sum(zr,r=>r.sp);Z.el=sum(zr,r=>r.el);Z.dr=sum(zr,r=>r.dr);Z.rv=sum(zr,r=>r.rv);Z.es=sum(zr,r=>r.es);Z.solo=zr.filter(r=>r.solo).length;Z.ex=zr.filter(r=>r.ex).length;Z.mk=zr.reduce((a,b)=>b.k>a.k?b:a);
+ let zr=data.zm.map(x=>{const st=D8(x['Match Start Timestamp'])||D8(x['UTC Timestamp']);if(!st)return null;return{id:x['Match ID'],L:tz(st),map:x.Map,g:x['Game Type'],rd:num(x['Round Number']),ms:num(x['Match Time MS']),k:num(x.Eliminations),el:num(x['Elite Eliminations']),sp:num(x['Special Eliminations']),cr:num(x['Critical Kills']),pap:num(x['PAP Weapon Eliminations']),lg:num(x['Legendary Weapon Eliminations']),os:num(x['One Shot kills']),es:num(x.Essence),dr:num(x['Door Buys']),rv:num(x.Revives),mim:num(x['Mimic Eliminations']),solo:x['Is Solo Match']==='Yes',ex:x['Exfil Success']==='Yes',pc:num(x['Total Player Connections'])}}).filter(r=>r&&inR(r.L)&&r.pc<=12&&r.rd<900);
+ zr=dd2(zr);function dd2(rows){const m=new Map();rows.forEach(r=>{const kk=zkey(r),p=m.get(kk);if(!p||r.k>p.k)m.set(kk,r)});return[...m.values()]}
+ const Z={};R.Z=Z;R.zm=zr.length>0&&o.zm!==false;
+ if(zr.length){Z.m=zr.length;Z.k=sum(zr,r=>r.k);Z.h=sum(zr,r=>r.ms)/3.6e6;Z.best=zr.reduce((a,b)=>b.rd>a.rd?b:a);Z.rounds=sum(zr,r=>r.rd);Z.pap=sum(zr,r=>r.pap);Z.lg=sum(zr,r=>r.lg);Z.os=sum(zr,r=>r.os);Z.cr=sum(zr,r=>r.cr);Z.sp=sum(zr,r=>r.sp);Z.el=sum(zr,r=>r.el);Z.dr=sum(zr,r=>r.dr);Z.rv=sum(zr,r=>r.rv);Z.es=sum(zr,r=>r.es);Z.solo=zr.filter(r=>r.solo).length;Z.avgRd=Z.rounds/Z.m;Z.r100=zr.filter(r=>r.rd>=100).length;Z.longest=Math.max(...zr.map(r=>r.ms))/3.6e6;Z.mim=sum(zr,r=>r.mim);Z.ex=zr.filter(r=>r.ex).length;Z.mk=zr.reduce((a,b)=>b.k>a.k?b:a);
   const m=new Map();zr.forEach(r=>{const g=m.get(r.map)||{map:r.map,n:0,h:0,best:0};g.n++;g.h+=r.ms/3.6e6;g.best=Math.max(g.best,r.rd);m.set(r.map,g)});Z.maps=[...m.values()].sort((a,b)=>b.h-a.h)}
+ /* warzone */
+ let wr=(data.wz||[]).map(x=>{const ts=D8(x['UTC Timestamp']);if(!ts)return null;return{ts,L:tz(ts),map:x.Map||'',out:(x['Match Outcome']||'').toLowerCase(),k:num(x.Kills),d:num(x.Deaths),a:num(x.Assists),hs:num(x.Headshots),sc:num(x.Score),dm:num(x['Damage Done']),sk:num(x['Longest Streak']),xp:num(x['Total XP'])}}).filter(r=>r&&inR(r.L)&&!/^(zodiac|hajin)$/i.test(String(r.map).trim()));
+ {const m=new Map();wr.forEach(r=>{m.set([r.ts-0,r.k,r.d,r.sc,r.dm,r.xp,r.map].join('|'),r)});wr=[...m.values()].sort((a,b)=>a.ts-b.ts)}
+ const W={};R.W=W;R.wz=wr.length>0&&o.wz!==false;
+ if(wr.length){W.m=wr.length;W.k=sum(wr,r=>r.k);W.d=sum(wr,r=>r.d);W.kd=W.d?W.k/W.d:W.k;W.a=sum(wr,r=>r.a);W.hs=sum(wr,r=>r.hs);W.dm=sum(wr,r=>r.dm);W.w=wr.filter(r=>r.out==='win').length;W.l=wr.filter(r=>r.out==='loss').length;W.mk=wr.reduce((a,b)=>b.k>a.k?b:a);W.k20=wr.filter(r=>r.k>=20).length;W.k30=wr.filter(r=>r.k>=30).length;W.k40=wr.filter(r=>r.k>=40).length;W.sk=Math.max(...wr.map(r=>r.sk));
+  W.maps=grp(wr,r=>r.map||'Other maps').sort((a,b)=>b.n-a.n);let est=0;wr.forEach((r,i)=>{const g=i?(r.ts-wr[i-1].ts)/60000:99;est+=g<=45?g:15});W.h=est/60}
  /* endgame / co-op, campaign, other */
- const E={};R.E=E;R.eg=eg.length>0;if(eg.length){E.n=eg.length;E.k=sum(eg,r=>r.k);E.h=sum(eg,r=>r.du)/3600;E.mk=eg.reduce((a,b)=>b.k>a.k?b:a);E.sc=Math.max(...eg.map(r=>r.sc));E.avg=E.k/E.n;E.k1000=eg.filter(r=>r.k>=1000).length;const mm={};eg.forEach(r=>mm[r.map]=(mm[r.map]||0)+1);E.maps=Object.entries(mm).sort((a,b)=>b[1]-a[1])}
+ const E={};R.E=E;R.eg=eg.length>0&&o.eg!==false;if(eg.length){E.n=eg.length;E.k=sum(eg,r=>r.k);E.h=sum(eg,r=>r.du)/3600;E.mk=eg.reduce((a,b)=>b.k>a.k?b:a);E.sc=Math.max(...eg.map(r=>r.sc));E.avg=E.k/E.n;E.k1000=eg.filter(r=>r.k>=1000).length;E.d=sum(eg,r=>r.d);E.pw=sum(eg,r=>r.xp);const mm={};eg.forEach(r=>mm[r.map]=(mm[r.map]||0)+1);E.maps=Object.entries(mm).sort((a,b)=>b[1]-a[1])}
  const cpr=data.cp.map(x=>({L:tz(D8(x['UTC Timestamp'])||new Date(0)),ms:num(x['Participating Time In MS'])})).filter(r=>inR(r.L));
- R.hours={zm:Z.h||0,mp:S.h||0,eg:E.h||0,oth:sum(oth,r=>r.du)/3600,cp:sum(cpr,r=>r.ms)/3.6e6};
+ R.hours={zm:R.zm?Z.h:0,mp:R.mp?S.h:0,eg:R.eg?E.h:0,oth:o.mp!==false?sum(oth,r=>r.du)/3600:0,wz:R.wz?W.h:0};
  R.othLabel=oth.length&&oth.every(r=>/^(Ascent|Descent)$/.test(r.map))?'Free Run':'Other modes';
  R.tot=Object.values(R.hours).reduce((a,b)=>a+b,0);
+ const gb=(rows)=>grp(rows,r=>r.g).sort((a,b)=>b.n-a.n);
+ R.audit={inc:gb(mp),oth:[...(wr.length?[['Warzone (separate slides)',{n:wr.length,k:sum(wr,r=>r.k),d:sum(wr,r=>r.d)}]]:[]),['Endgame & co-op campaign (against AI, shown on its own slide)',(()=>({n:eg.length,k:sum(eg,r=>r.k),d:sum(eg,r=>r.d)}))()],[R.othLabel==='Free Run'?'Free Run (time trial, no kills)':'Other modes with no mode name',(()=>({n:oth.length,k:sum(oth,r=>r.k),d:sum(oth,r=>r.d)}))()],['Benchmark Tool',(()=>{const x=dd(all.filter(r=>r.g==='Benchmark Tool'));return{n:x.length,k:sum(x,r=>r.k),d:sum(x,r=>r.d)}})()]].filter(x=>x[1].n)};
  return R}
 /* ---------- slides ---------- */
-const bars=(a,max,fmt=f2)=>`<div class="bars">${a.map(([l,v,s])=>`<div class="b"><span>${esc(l)}${s?`<small>${esc(s)}</small>`:''}</span><div class="t"><div class="f" style="--w:${Math.max(4,v/max*100)}%"></div></div><em>${fmt(v)}</em></div>`).join('')}</div>`;
+const bars=(a,max,fmt=f2,hd)=>`<div class="bars">${hd?`<div class="bh"><span></span><span></span><em>${hd}</em></div>`:''}${a.map(([l,v,s])=>`<div class="b"><span>${esc(l)}${s?`<small>${esc(s)}</small>`:''}</span><div class="t"><div class="f" style="--w:${Math.max(4,v/max*100)}%"></div></div><em>${fmt(v)}</em></div>`).join('')}</div>`;
 const cards=a=>`<div class="row">${a.map(([v,l])=>`<div class="card"><b>${v}</b><span>${l}</span></div>`).join('')}</div>`;
 const cards4=a=>cards(a).replace('class="row"','class="row r4"');
 const PAL=[['#1DB954','#5B2EFF','#07130c'],['#FF7AB8','#3D5AFE','#14060d'],['#FFE14D','#7B2FF7','#100e03'],['#9DB4FF','#00A38C','#09061a'],['#FF8A4C','#4B1FA8','#140803'],['#3DF0D0','#5B2EFF','#031412'],['#FF6B94','#1E3A8A','#14040b'],['#7AA2FF','#C2410C','#040815'],['#FFA3C2','#2D46B9','#140812'],['#8DB563','#5B2EFF','#0b1002'],['#B794FF','#00A38C','#0c0716'],['#4FC3FF','#7B2FF7','#030f16'],['#FF6A5E','#3B1AA8','#140404'],['#FFB020','#1D3FBF','#140a02'],['#3DFFB0','#6D28D9','#02120c'],['#FFD400','#2563EB','#141002'],['#4FE0EA','#A21CAF','#031316'],['#C58BFF','#0EA5A5','#0d0614'],['#1DB954','#5B2EFF','#07130c']];
@@ -186,28 +207,28 @@ function buildSlides(R,o){
  if(R.mp){const d=S.day;add(`<div class="hero"><div><div class="k rv">Black Ops 7 · ${range}</div><h1 class="rv">Black Ops 7<br>Wrapped</h1><p class="sub rv" style="margin-top:22px">Your year in Black Ops 7. Tap or scroll to start.</p></div><div class="day rv"><div class="k">Day one · ${d.first.wd.slice(0,3)}, ${fmtD(d.ymd)}</div><h3>${t12(d.first)} to ${t12(d.last)}.</h3><p>${N(d.n)} ${pl(d.n,'match','matches')}, first game to last game of your first day.</p>${cards([[N(d.n),pl(d.n,'match','matches')],[f2(d.d?d.k/d.d:d.k),'K/D'],[`${N(d.k)} / ${N(d.d)}`,'kills / deaths'],[`${d.w}–${d.l}`,'wins–losses'],[`${d.best.k}–${d.best.d}`,'best game · '+esc(d.best.map)],[d.h.toFixed(1)+'h','in-game time']])}</div></div>`)}
  else add(`<div class="k rv">Black Ops 7 · ${range}</div><h1 class="rv" style="font-size:clamp(40px,9vw,120px)">Black Ops 7<br>Wrapped</h1>`);
  /* 2 hours */
- const H=R.hours,hb=[['Zombies',H.zm],['Multiplayer',H.mp],['Endgame & Co-op',H.eg],[R.othLabel,H.oth],['Solo campaign',H.cp]].filter(x=>x[1]>=.05);
- if(R.tot>0)add(`<div class="k rv">Time played</div><div class="big rv">${fh(R.tot)}</div><h2 class="rv">${R.tot===1?'hour':'hours'} of in-game match time.</h2>${bars(hb,Math.max(...hb.map(x=>x[1])),v=>fh(v)+'h')}<p class="note">In-game time only: time inside matches, from match start to match end. Menus, lobbies and loading screens are not counted, so your total time in the game is higher.</p>`);
+ const H=R.hours,hb=[['Zombies',H.zm],['Multiplayer',H.mp],['Endgame & Co-op',H.eg],[R.othLabel,H.oth],['Warzone (est.)',H.wz]].filter(x=>x[1]>=.05).sort((a,b)=>b[1]-a[1]);
+ if(R.tot>0)add(`<div class="k rv">Time played</div><div class="big rv">${fh(R.tot)}</div><h2 class="rv">${R.tot===1?'hour':'hours'} of in-game match time.</h2>${bars(hb,Math.max(...hb.map(x=>x[1])),v=>fh(v)+'h')}<p class="note">In-game time only: time inside matches, from match start to match end. Menus, lobbies and loading screens are not counted, so your total time in the game is higher.${R.wz?' Warzone hours are estimated from the time between matches and may not be accurate, because the file has no match lengths for Warzone.':''}</p>`);
  if(R.mp){
   /* K/D */
-  add(`<div class="k rv">Multiplayer K/D</div><div class="big rv">${f2(S.kd)}</div><h2 class="rv">${N(S.k)} kills. ${N(S.d)} deaths.</h2>${cards4([[N(S.m),pl(S.m,'match','matches')],[f2(S.kdw),'K/D in wins'],[f2(S.kdl),'K/D in losses'],[S.kpm.toFixed(2),'kills / minute'],[N(S.mk.k),'most kills, one match'],[N(S.w),pl(S.w,'win','wins')],[N(S.l),pl(S.l,'loss','losses')],[N(S.a),pl(S.a,'assist','assists')]])}<div class="tag rv">Kills per match are capped at 125 and some modes, like T.E.D.D. Trials, aren't counted. That lowers K/D a little.</div>`);
+  add(`<div class="k rv">Multiplayer K/D</div><div class="big rv">${f2(S.kd)}</div><h2 class="rv">${N(S.k)} kills. ${N(S.d)} deaths.</h2>${cards4([[N(S.m),pl(S.m,'match','matches')],[f2(S.kdw),'K/D in wins'],[f2(S.kdl),'K/D in losses'],[S.kpm.toFixed(2),'kills / minute'],[N(S.mk.k),'most kills, one match'],[N(S.w),pl(S.w,'win','wins')],[N(S.l),pl(S.l,'loss','losses')],[N(S.a),pl(S.a,'assist','assists')]])}`);
   /* levels */
-  if(S.lv.length>=1)add(`<div class="k rv">K/D by level</div><h2 class="rv">Your K/D at Prestige Master.</h2>${bars(S.lv.map(([b,k,c])=>[b,k,c+(c==1?' game':' games')]),Math.max(3,...S.lv.map(x=>x[1]))*1.05)}<p class="note">Prestige Master, levels 56 to 1000</p>`);
+  if(S.lv.length>=1)add(`<div class="k rv">K/D by level</div><h2 class="rv">Your K/D at Prestige Master.</h2>${bars(S.lv.map(([b,k,c])=>[b,k,N(c)+(c==1?' game':' games')]),Math.max(3,...S.lv.map(x=>x[1]))*1.05)}<p class="note">Prestige Master, levels 56 to 1000</p>`);
   /* months */
   if(S.mo.length>=2){const mx=Math.max(...S.mo.map(x=>x.kd),1);const pk=S.peak,[py,pm]=pk.key.split('-');add(`<div class="k rv">Month by month</div><h2 class="rv">${S.mo.length>=8?'Your K/D, all year.':'Your K/D, month by month.'}</h2><div class="col">${S.mo.map(x=>`<i style="--h:${Math.min(100,x.kd/mx*100)}%;${x.n<20?'opacity:.5':''}"><u>${f2(x.kd)}</u></i>`).join('')}</div><div class="lab">${S.mo.map(x=>`<s>${MON[+x.key.slice(5)-1]}</s>`).join('')}</div><p class="note" style="margin-top:30px">Best month: ${MON[+pm-1]} ${py} at ${f2(pk.kd)} over ${N(pk.n)} matches. ${S.hot?`Hottest day: ${fmtD(S.hot.key)}, ${f2(S.hot.kd)} K/D over ${S.hot.n} matches. `:''}Faded months have under 20 matches.</p>`)}
   /* maps */
-  if(S.bestMaps.length>=3){const bm=S.bestMaps[0];add(`<div class="k rv">Best maps by K/D</div><h2 class="rv">${pick([`${name(bm.key)} is your playground.`,`You own ${name(bm.key)}.`,`${name(bm.key)}: where it all clicks.`],seed)}</h2>${bars(S.bestMaps.map(x=>[x.key,x.kd,x.n+pl(x.n,' game',' games')]),Math.max(3,bm.kd*1.05))}<p class="note">Maps with the most games only. Toughest map: ${esc(S.worstMap.key)} (${f2(S.worstMap.kd)}).</p>`)}
-  if(S.maps.length){const tm=S.maps[0],sh=tm.n/S.m,t5=S.maps.slice(0,5);add(`<div class="k rv">Most played maps</div><h2 class="rv">${sh>=.3?pick([`${name(tm.key)}, Again.`,`${name(tm.key)} was home.`,`Just one more on ${name(tm.key)}.`],seed):sh>=.12?pick([`${name(tm.key)} was your spot.`,`A whole lot of ${name(tm.key)}.`],seed):`${S.maps.length} maps. No real favorite.`}</h2>${bars(t5.map(x=>[x.key,x.n,f2(x.kd)+' K/D']),t5[0].n,v=>N(v))}<p class="note">${N(tm.n)} ${pl(tm.n,'match','matches')} on ${esc(tm.key)}. That is ${Math.round(sh*100)}% of all your multiplayer.</p>`)}
+  if(S.bestMaps.length>=3){const bm=S.bestMaps[0];add(`<div class="k rv">Best maps by K/D</div><h2 class="rv">${pick([`${name(bm.key)} is your playground.`,`You own ${name(bm.key)}.`,`${name(bm.key)}: where it all clicks.`],seed)}</h2>${bars(S.bestMaps.map(x=>[x.key,x.kd,N(x.n)+pl(x.n,' game',' games')]),Math.max(3,bm.kd*1.05))}<p class="note">Maps with the most games only. Toughest map: ${esc(S.worstMap.key)} (${f2(S.worstMap.kd)}).</p>`)}
+  if(S.maps.length){const tm=S.maps[0],sh=tm.n/S.m,t5=S.maps.slice(0,5);add(`<div class="k rv">Most played maps</div><h2 class="rv">${sh>=.25?pick([`${name(tm.key)}, Again.`,`${name(tm.key)} was home.`,`Just one more on ${name(tm.key)}.`],seed):sh>=.12?pick([`${name(tm.key)} was your spot.`,`A whole lot of ${name(tm.key)}.`],seed):`${S.maps.length} maps. No real favorite.`}</h2>${bars(t5.map(x=>[x.key,x.n,f2(x.kd)+' K/D']),t5[0].n,v=>N(v))}<p class="note">${N(tm.n)} ${pl(tm.n,'match','matches')} on ${esc(tm.key)}. That is ${Math.round(sh*100)}% of all your multiplayer.</p>`)}
   /* modes */
   if(S.modes.length){const a=S.modes[0],b=S.modes[1],sh=a.n/S.m,t6=S.modes.slice(0,6),bk0=S.modes.filter(x=>x.n>=Math.max(10,S.m*.02)),bk=[...(bk0.length?bk0:S.modes)].sort((x,y)=>y.kd-x.kd).slice(0,4);
-   add(`<div class="k rv">Favorite modes</div><h2 class="rv">${sh>=.6||!b?`${esc(a.key)} loyalist.`:`${esc(a.key)} & ${esc(b.key)} duo.`}</h2>${bars(t6.map(x=>[x.key,x.n,f2(x.kd)+' K/D']),t6[0].n,v=>N(v))}<p class="note">Best K/D: ${bk.map(x=>`${esc(x.key)} ${f2(x.kd)}`).join(', ')}.</p>`)}
+   add(`<div class="k rv">Favorite modes</div><h2 class="rv">${sh>=.6||!b?`${esc(a.key)} loyalist.`:`${esc(a.key)} & ${esc(b.key)} duo.`}</h2>${bars(t6.map(x=>[x.key,x.n,f2(x.kd)+' K/D']),t6[0].n,v=>N(v),'Games played')}<p class="note">Best K/D: ${bk.map(x=>`${esc(x.key)} ${f2(x.kd)}`).join(', ')}.</p>`)}
   /* operators */
   if(S.ops.length){const a=S.ops[0],bo=S.bestOp,same=a.key===bo.key,t6=S.ops.slice(0,6);
-   add(`<div class="k rv">Operators</div><h2 class="rv">${same?pick([`${name(a.key)} did it all.`,`${name(a.key)}: most played, best K/D.`],seed):pick([`${name(a.key)} on the menu, ${name(bo.key)} on the scoreboard.`,`${name(a.key)} ran the lobby. ${name(bo.key)} ran the scoreboard.`,`${name(a.key)} for the grind, ${name(bo.key)} for the stats.`],seed)}</h2><div class="split"><div class="tc rv"><div><p>Most played</p><h3>${name(a.key)}</h3></div><div><p>${N(a.n)} ${pl(a.n,'match','matches')}<br>${f2(a.kd)} K/D</p></div></div><div style="flex:1;min-width:280px">${bars(t6.map(x=>[pretty(x.key),x.kd,x.n+pl(x.n,' match',' matches')]),Math.max(3,...t6.map(x=>x.kd))*1.05)}</div></div>`)}
+   add(`<div class="k rv">Operators</div><h2 class="rv">${same?pick([`${name(a.key)} did it all.`,`${name(a.key)}: most played, best K/D.`],seed):pick([`${name(a.key)} on the menu, ${name(bo.key)} on the scoreboard.`,`${name(a.key)} ran the lobby. ${name(bo.key)} ran the scoreboard.`,`${name(a.key)} for the grind, ${name(bo.key)} for the stats.`],seed)}</h2>${(()=>{const bb=bars(t6.map(x=>[pretty(x.key),x.kd,N(x.n)+pl(x.n,' match',' matches')]),Math.max(3,...t6.map(x=>x.kd))*1.05);return o.opImg?`<div class="split"><div class="tc rv"><img class="mi" alt="${name(a.key)}" src="${o.opImg}"><div><p>Most played</p><h3>${name(a.key)}</h3></div><div><p>${N(a.n)} ${pl(a.n,'match','matches')}<br>${f2(a.kd)} K/D</p></div></div><div style="flex:1;min-width:280px">${bb}</div></div>`:bb})()}`)}
   /* nukes */
-  {const m1=S.nkMaps[0];add(`<svg class="nsv" viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor"><path d="M73.0 10.16A46 46 0 0 0 27.0 10.16L42.0 36.14A16 16 0 0 1 58.0 36.14Z"/><path d="M4.0 50.0A46 46 0 0 0 27.0 89.84L42.0 63.86A16 16 0 0 1 34.0 50.0Z"/><path d="M73.0 89.84A46 46 0 0 0 96.0 50.0L66.0 50.0A16 16 0 0 1 58.0 63.86Z"/><circle cx="50" cy="50" r="9"/></g></svg><div class="k rv">Nukes</div><div class="big rv nkbig">${S.nk}</div><h2 class="rv">${S.nk?'tactical nukes called in.':S.near?'nukes. So close, though.':'nukes. Not yet.'}</h2>${cards([[S.maxSk,'longest streak'],[S.near,'near-nukes, streaks of 25–29'],[m1?`${m1.n} on ${esc(m1.key)}`:'—',m1?'most nukes on one map':'no nukes yet'],[S.nk?'1 in '+Math.round(S.m/S.nk):'—','matches ends in a nuke']])}`)}
+  {const m1=S.nkMaps[0];add(`<svg class="nsv" viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor"><path d="M73.0 10.16A46 46 0 0 0 27.0 10.16L42.0 36.14A16 16 0 0 1 58.0 36.14Z"/><path d="M4.0 50.0A46 46 0 0 0 27.0 89.84L42.0 63.86A16 16 0 0 1 34.0 50.0Z"/><path d="M73.0 89.84A46 46 0 0 0 96.0 50.0L66.0 50.0A16 16 0 0 1 58.0 63.86Z"/><circle cx="50" cy="50" r="9"/></g></svg><div class="k rv">Nukes</div><div class="big rv nkbig">${S.nk}</div><h2 class="rv">${S.nk?'tactical nukes called in.':S.near?'nukes. So close, though.':'nukes. Not yet.'}</h2>${cards([[S.maxSk,'longest streak'],[S.near,'Nukes lost at 25+'],[m1?m1.n:'—',m1?`nukes on ${esc(m1.key)}`:'no nukes yet'],[S.nk?'1 in '+Math.round(S.m/S.nk):'—','matches ends in a nuke']])}<p class="note">A nuke lost at 25+ is a death after a 25 kill streak. Stats only show the highest killstreak per game, so a 25+ death and a nuke in the same game will only show as a 30+ game.</p>`)}
   /* big games */
-  add(`<div class="k rv">Big games</div><div class="big rv">${S.k50}</div><h2 class="rv">matches with 50+ kills.</h2>${cards([[N(S.k30),'30+ kill games'],[N(S.k100),'100+ kill games'],[N(S.mk.k),'most kills, one match'],[S.br?`${S.br.k}–${S.br.d}`:'—','best ratio'+(S.br?' · '+esc(S.br.map):'')]])}`);
+  add(`<div class="k rv">Big games</div><div class="big rv">${S.k50}</div><h2 class="rv">matches with 50+ kills.</h2>${cards([[N(S.k30),'30+ kill games'],[N(S.k100),'100+ kill games'],[N(S.mk.k),'most kills, one match'],[S.br?`${S.br.k}–${S.br.d}`:'—','Best game by K/D'+(S.br?' · '+esc(S.br.map):'')]])}`);
   /* aim */
   add(`<div class="k rv">Aim report</div><div class="big rv">${S.k?(100*S.hs/S.k).toFixed(1):0}%</div><h2 class="rv">of kills were headshots.</h2>${cards([[N(S.hs),pl(S.hs,'headshot','headshots')],[(S.sh?100*S.hi/S.sh:0).toFixed(1)+'%','accuracy'],[cm(S.dm),'damage dealt'],[N(S.a),'assists']])}`);
  }
@@ -216,34 +237,45 @@ function buildSlides(R,o){
   add(`<div class="k rv">Zombies</div><div class="big rv">${Z.k>=1e6?(Z.k/1e6).toFixed(2)+'M':N(Z.k)}</div><h2 class="rv">zombies eliminated.</h2>${cards([[N(Z.m),pl(Z.m,'match','matches')],[fh(Z.h)+'h','survived'],[Z.best.rd,'best round'],[cm(Z.mk.k),'kills, one game']])}`);
   const tm=Z.maps[0],sh=tm.h/Z.h;add(`<div class="k rv">Zombies maps</div><h2 class="rv">${sh>=.5?`${esc(tm.map)}. Again.`:'Zombies world tour.'}</h2>${bars(Z.maps.slice(0,5).map(x=>[x.map,x.h,`best round ${x.best} · ${x.n}${pl(x.n,' game',' games')}`]),tm.h,v=>N(Math.round(v))+'h')}`);
   add(`<div class="k rv">Zombie arsenal</div><h2 class="rv">${Z.pap>=Z.k*.4?'Pack-a-Punch loyalist.':'Your Zombies toolkit.'}</h2>${cards([[cm(Z.pap),'Pack-a-Punched kills'],[cm(Z.lg),'Legendary rarity kills'],[cm(Z.os),'one-shot kills'],[cm(Z.cr),'critical kills'],[cm(Z.sp),'Special enemy kills'],[N(Z.el),'Elite enemy kills'],[N(Z.dr),'doors bought'],[N(Z.rv),'revives']])}`);
-  add(`<div class="k rv">Zombies essence</div><div class="big rv" style="font-size:clamp(56px,14vw,190px)">${Z.es>=1e6?(Z.es/1e6).toFixed(1)+'M':N(Z.es)}</div><h2 class="rv">essence earned.</h2>${cards([[N(Z.solo),'solo matches'],[N(Z.ex),'exfils completed'],[Z.best.rd,'highest round'],[N(Z.rounds),'rounds completed']])}`)}
+  add(`<div class="k rv">Horde breaker</div><div class="big rv" style="font-size:clamp(56px,14vw,190px)">${Z.es>=1e6?(Z.es/1e6).toFixed(1)+'M':N(Z.es)}</div><h2 class="rv">essence earned.</h2>${cards4([[N(Z.solo),'solo matches'],[N(Z.ex),'exfils completed'],[Z.best.rd,'highest round'],[N(Z.rounds),'rounds completed'],[Z.avgRd.toFixed(1),'average round per game'],[N(Z.r100),pl(Z.r100,'game','games')+' to round 100+'],[Z.longest.toFixed(1)+'h','longest single game'],[N(Z.mim),'Mimic kills']])}`)}
  /* endgame */
- if(R.eg)add(`<div class="k rv">Endgame & Co-op Campaign</div><div class="big rv">${cm(E.k)}</div><h2 class="rv">kills against the AI.</h2>${cards([[N(E.n),'matches played'],[N(Math.round(E.avg)),'avg kills per match'],[N(E.mk.k),'most kills in one match'],[N(E.k1000),'1,000+ kill matches'],[N(E.sc),'highest score, one match'],[fh(E.h)+'h','in-game time']])}<p class="note">Most played: ${E.maps.slice(0,4).map(x=>`${esc(x[0])} (${x[1]})`).join(', ')}.</p>`);
+ if(R.eg)add(`<div class="k rv">Endgame & Co-op Campaign</div><div class="big rv">${cm(E.k)}</div><h2 class="rv">kills against the AI.</h2>${cards4([[N(E.n),'matches played'],[N(Math.round(E.avg)),'avg kills per match'],[N(E.mk.k),'most kills in one match'],[N(E.k1000),'1,000+ kill matches'],[N(E.d),pl(E.d,'death','deaths')],[cm(E.pw),'Power earned'],[N(E.sc),'highest score, one match'],[fh(E.h)+'h','in-game time']])}`);
+ /* warzone */
+ if(R.wz){const W=R.W,wp=Math.round(100*W.w/Math.max(1,W.w+W.l)),tl=W.maps.find(x=>x.key&&x.key!=='NO DATA'&&x.key!=='Other maps'),nm=s=>s==='NO DATA'||!s?'Other maps':pretty(s);
+  add(`<div class="k rv">Warzone</div><div class="big rv">${W.k>=1e5?cm(W.k):N(W.k)}</div><h2 class="rv">kills in Warzone.</h2>${cards4([[N(W.m),pl(W.m,'match','matches')],[f2(W.kd),'K/D'],[N(W.w),pl(W.w,'win','wins')],[N(W.mk.k),'most kills, one match'],[N(W.k20),'20+ kill matches'],[N(W.k30),'30+ kill matches'],[N(W.sk),'longest streak'],[cm(W.dm),'damage dealt']])}<p class="note">The stats do not separate casual, normal and ranked matches.</p>`);
+  add(`<div class="k rv">Warzone maps</div><h2 class="rv">${tl&&tl.n/W.m>=.25?pick([`${esc(nm(tl.key))} was your drop zone.`,`You lived on ${esc(nm(tl.key))}.`,`${esc(nm(tl.key))}, over and over.`],seed):'Warzone world tour.'}</h2>${bars(W.maps.slice(0,5).map(x=>[nm(x.key),x.n,`${f2(x.kd)} K/D · ${x.w} ${pl(x.w,'win','wins')}`]),W.maps[0].n,v=>N(v))}${W.maps.slice(0,5).some(x=>nm(x.key)==='Other maps')?'<p class="note">Other maps may include ranked Fortune\'s Keep, and Avalon.</p>':''}`);
+ }
  /* when */
  if(R.mp){const hh=S.hh,mx=Math.max(...hh);let bi=0,bv=-1;for(let i=0;i<24;i++){const v=hh[i]+hh[(i+1)%24]+hh[(i+2)%24];if(v>bv){bv=v;bi=i}}const pk=bi+1;
   const lab=pk<5?'Prime time is the dead of night.':pk<11?'Early bird. Prime time is the morning.':pk<17?'Afternoon grinder.':pk<21?'Prime time is the evening.':'Prime time is late night.';
   add(`<div class="k rv">When you play</div><h2 class="rv">${lab}</h2><div class="col">${hh.map(v=>`<i style="--h:${v/mx*100}%"></i>`).join('')}</div><div class="lab">${hh.map((v,i)=>`<s>${i%3?'':((i%12)||12)+(i<12?' AM':' PM')}</s>`).join('')}</div><p class="note" style="margin-top:30px">Your time zone (${esc(o.tz)}). ${S.wd.length>1?`${S.wd[0]}s and ${S.wd[1]}s were your busiest days.`:''}</p>`)}
  /* receipt */
  {const rows=[['Hours (in-game)',fh(R.tot)]];let title='Your Year.';
-  if(R.mp){const tm=S.maps[0],sh=tm.n/S.m,tmo=S.modes[0];rows.push(['Multiplayer matches',N(S.m)],['Kills / deaths',`${N(S.k)} / ${N(S.d)}`],['Multiplayer K/D',f2(S.kd)],['Win rate',(100*S.w/Math.max(1,S.w+S.l)).toFixed(0)+'%'],['Top map',pretty(tm.key)],['Top mode',tmo.key],['Top operator',pretty(S.ops[0].key)],['Nukes / near-nukes',`${S.nk} / ${S.near}`],['Most kills, one match',N(S.mk.k)],['Headshot rate',(100*S.hs/Math.max(1,S.k)).toFixed(1)+'%']);
+  if(R.mp){const tm=S.maps[0],sh=tm.n/S.m,tmo=S.modes[0];rows.push(['Multiplayer matches',N(S.m)],['Kills / deaths',`${N(S.k)} / ${N(S.d)}`],['Multiplayer K/D',f2(S.kd)],['Win rate',(100*S.w/Math.max(1,S.w+S.l)).toFixed(0)+'%'],['Top operator',pretty(S.ops[0].key)],['Nukes / nukes lost at 25+',`${S.nk} / ${S.near}`],['Most kills, one match',N(S.mk.k)],['Headshot rate',(100*S.hs/Math.max(1,S.k)).toFixed(1)+'%']);
    if(S.bestMaps.length>=3)rows.splice(6,0,['Best K/D map',`${S.bestMaps[0].key} ${f2(S.bestMaps[0].kd)}`]);
-   title=sh>=.3?`${pretty(tm.key)}, Again.`:(R.zm&&Z.h>S.h?`Round ${Z.best.rd}.`:`${tmo.key} Season.`);rows.push(['Peak month',`${MON[+S.peak.key.slice(5)-1]} · ${f2(S.peak.kd)} K/D`])}
-  else if(R.zm)title=`Round ${Z.best.rd}.`;
+   title=sh>=.25?`${pretty(tm.key)}, Again.`:(R.zm&&Z.h>S.h?`Round ${Z.best.rd}.`:`${tmo.key} Season.`)}
+  else if(R.zm)title=`Round ${Z.best.rd}.`;else if(R.wz)title='Drop In.';
   if(R.zm)rows.push(['Zombies kills',Z.k>=1e6?(Z.k/1e6).toFixed(2)+'M':N(Z.k)],['Best Zombies round',Z.best.rd],['Zombies essence',(Z.es/1e6).toFixed(1)+'M']);
   if(R.eg)rows.push(['Endgame & co-op kills',cm(E.k)]);
-  add(`<div class="k rv">Your year as a book</div><h2 class="rv">"${esc(title)}"</h2><div class="rc rv"><h3>BLACK OPS 7 · YOUR YEAR</h3><small>YOUR YEAR, RECEIPTED</small>${rows.map(r=>`<div>${esc(r[0])}<span>${esc(r[1])}</span></div>`).join('')}</div><p class="note">Counted per unique Match ID. ${R.mp?'K/D is multiplayer only. ':''}Hours are in-game match time.${R.excluded?` ${R.excluded} matches that don't count toward lifetime stats (ranked and other playlists) were left out.`:''} Not affiliated with Activision.</p>`)}
+  if(R.wz)rows.push(['Warzone kills / K/D',`${N(R.W.k)} / ${f2(R.W.kd)}`],['Warzone wins',N(R.W.w)]);
+  add(`<div class="k rv">Your year as a book</div><h2 class="rv">"${esc(title)}"</h2><div class="rc rv"><h3>BLACK OPS 7 · YOUR YEAR</h3><small>YOUR YEAR, RECEIPTED</small>${rows.map(r=>`<div>${esc(r[0])}<span>${esc(r[1])}</span></div>`).join('')}</div>`)}
  return out}
+function auditHTML(R){const A=R.audit,row=(l,n,k,d)=>`<tr><td>${esc(l)}</td><td>${N(n)}</td><td>${N(k)}</td><td>${N(d)}</td></tr>`,t1=[sum(A.inc,x=>x.n),sum(A.inc,x=>x.k),sum(A.inc,x=>x.d)];
+ return`<h3>How your kills were counted</h3><p>Stats from ${fmtD(FROM)} to ${fmtD(TO)}. Every mode with kills and deaths is counted.</p>
+<h4>1. Counted in your multiplayer kills and K/D</h4><table><tr><th>Mode</th><th>Matches</th><th>Kills</th><th>Deaths</th></tr>${A.inc.map(x=>row(x.key,x.n,x.k,x.d)).join('')}${row('Total',...t1)}</table>
+<h4>2. Not part of multiplayer kills or K/D</h4>${A.oth.length?`<table><tr><th>Group</th><th>Matches</th><th>Kills</th><th>Deaths</th></tr>${A.oth.map(x=>row(x[0],x[1].n,x[1].k,x[1].d)).join('')}</table>`:'<p>None found.</p>'}
+<h4>3. Duplicate rows removed</h4><p>${N(R.dupRows)} rows were exact copies of another row (same match, same times, same stats), worth ${N(R.dupKills)} kills. Rows that share a Match ID but have different times or stats are kept.</p>
+<h4>4. Why this can still be lower than the game's screen</h4><p>The export stops counting at 125 kills per match, and ${N(R.cap)} of your matches show exactly 125. Kills above that are not in the file. Zombies and Endgame kills are separate, and matches the export left out cannot be recovered.</p>`}
 /* ---------- app ---------- */
-let DATA=null,SLIDES=[];
+let DATA=null,SLIDES=[],AUD='';
 const inFile=$('file'),drop=$('drop'),msg=$('msg');
 const say=(t,e)=>{msg.textContent=t;msg.className=e?'err':''};
 async function onFile(f){if(!f)return;say('Reading your file… this can take a few seconds.');$('opts').style.display='none';
  try{const txt=await f.text();if(!/Activision SAR Report|Call of Duty/.test(txt.slice(0,5000)))throw new Error('This doesn\'t look like the Activision data file. Use the .html report from your data request.');
-  const d=readBO7(txt);if(!d)throw new Error('No Black Ops 7 section was found in this file.');
-  if(!d.mp.length&&!d.zm.length)throw new Error('Found Black Ops 7, but it has no multiplayer or Zombies matches.');
-  DATA=d;const ds=[...d.mp,...d.zm].map(x=>(x['UTC Timestamp']||'').slice(0,10)).filter(x=>/^\d{4}-\d\d-\d\d$/.test(x)).sort();
-  $('from').value=ds[0];$('to').value=ds[ds.length-1];$('from').min=$('to').min=ds[0];$('from').max=$('to').max=ds[ds.length-1];
-  say(`Found ${N(d.mp.length)} multiplayer-section rows and ${N(d.zm.length)} Zombies rows, ${fmtD(ds[0])} to ${fmtD(ds[ds.length-1])}. Pick your dates and make your Wrapped.`);$('opts').style.display='block'}
+  const d=readBO7(txt);if(!d)throw new Error('No Black Ops 7 or Warzone section was found in this file.');
+  if(!d.mp.length&&!d.zm.length&&!d.wz.length)throw new Error('Found the game sections, but no matches in them.');
+  DATA=d;const inW=r=>{const t=(r['UTC Timestamp']||'').slice(0,10);return t>=FROM&&t<=TO};const nmp=d.mp.filter(inW).length,nzm=d.zm.filter(inW).length,nwz=d.wz.filter(inW).length;
+    if(!nmp&&!nzm&&!nwz)throw new Error(`No matches between ${fmtD(FROM)} and ${fmtD(TO)}.`);say(`Found ${N(nmp)} multiplayer rows, ${N(nzm)} Zombies rows and ${N(nwz)} Warzone rows between ${fmtD(FROM)} and ${fmtD(TO)}. Choose what to include, then make your Wrapped.`);$('opts').style.display='block'}
  catch(e){say(e.message,1)}}
 inFile.onchange=()=>onFile(inFile.files[0]);
 ['dragenter','dragover'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('hv')}));
@@ -251,8 +283,8 @@ inFile.onchange=()=>onFile(inFile.files[0]);
 drop.addEventListener('drop',e=>onFile(e.dataTransfer.files[0]));
 const tzs=(Intl.supportedValuesOf?Intl.supportedValuesOf('timeZone'):['UTC']),my=Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC';
 $('tz').innerHTML=[...new Set([my,...tzs])].map(z=>`<option${z===my?' selected':''}>${z}</option>`).join('');
-$('make').onclick=()=>{try{const o={from:$('from').value,to:$('to').value,tz:$('tz').value};if(!o.from||!o.to||o.from>o.to)return say('Pick a valid date range.',1);
- const R=compute(DATA,o);if(!R.mp&&!R.zm&&!R.eg)return say('No matches in that date range.',1);SLIDES=buildSlides(R,o);show(SLIDES)}catch(e){say('Something went wrong: '+e.message,1);console.error(e)}};
+$('make').onclick=()=>{try{const o={from:FROM,to:TO,tz:$('tz').value,mp:$('i_mp').checked,eg:$('i_eg').checked,zm:$('i_zm').checked,wz:$('i_wz').checked};if(!o.mp&&!o.eg&&!o.zm&&!o.wz)return say('Tick at least one part to include.',1);
+ const R=compute(DATA,o);if(!R.mp&&!R.zm&&!R.eg&&!R.wz)return say('Nothing to show for the parts you picked.',1);SLIDES=buildSlides(R,o);AUD=auditHTML(R);show(SLIDES)}catch(e){say('Something went wrong: '+e.message,1);console.error(e)}};
 let cur=0;
 function sectionHTML(h,i,n,pgx){const[a,b,c]=PAL[i%PAL.length];return`<section id="s${i}" style="--ac:${a};--a2:${b};--bg:${c}"><div class="bl b1"></div><div class="bl b2"></div><div class="in">${h}</div>${pgx?`<div class="pgx">${Array.from({length:n},(_,j)=>`<i${j<=i?' class="d"':''}></i>`).join('')}</div>`:''}</section>`}
 function show(sl){$('up').style.display='none';$('m').innerHTML=sl.map((h,i)=>sectionHTML(h,i,sl.length)).join('');$('pg').innerHTML=sl.map(()=>'<i></i>').join('');$('pg').style.display='flex';$('bar').style.display='flex';scrollTo(0,0);
@@ -260,6 +292,7 @@ function show(sl){$('up').style.display='none';$('m').innerHTML=sl.map((h,i)=>se
 const go=i=>{i=Math.max(0,Math.min(SLIDES.length-1,i));$('s'+i).scrollIntoView({behavior:'smooth'})};
 $('m').addEventListener('click',e=>{if(String(getSelection()))return;go(cur+(e.clientX>innerWidth*.35?1:-1))});
 addEventListener('keydown',e=>{if(!SLIDES.length)return;if(e.key=='ArrowRight'||e.key==' ')go(cur+1);if(e.key=='ArrowLeft')go(cur-1)});
+$('aud').onclick=e=>{if(e.target===$('aud')||e.target.id==='audx')$('aud').style.display='none'};$('how').onclick=()=>{$('audc').innerHTML=AUD;$('aud').style.display='flex'};
 $('again').onclick=()=>{$('m').innerHTML='';$('pg').style.display='none';$('bar').style.display='none';$('up').style.display='flex';SLIDES=[];scrollTo(0,0)};
 /* ---------- export to PDF, one 754x822 page per slide ---------- */
 $('exp').onclick=()=>{const css=[...document.querySelectorAll('style')].map(s=>s.textContent).join('\n');
