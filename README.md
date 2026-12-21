@@ -2,5 +2,6 @@ Request your data from Activision's Privacy & Data Protection Portal (https://su
 
 When Activision sends your report, save the .html file, and your wrapped will generate.
 
+Go to https://funnymonkey22.github.io/BO7Wrapped/ and input your file.
 
 I never save anything or see anything you upload.
